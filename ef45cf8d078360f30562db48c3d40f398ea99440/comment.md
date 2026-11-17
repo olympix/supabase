@@ -32,6 +32,7 @@ flowchart LR
 
 > [!CAUTION]
 > **INV-01 · Every /features page is in the sitemap**
+>
 > `sitemap_www.xml lists 0 of 88 /features pages at head, 88 of 88 at base`
 >
 > ```text
@@ -45,21 +46,22 @@ flowchart LR
 > ```
 > **Found by** differential run, static check · **Proved by** Dafny, at head an adapter build lists none of the feature pages, for every set of pages and not only today's 88
 >
-> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01?action=pin"><img alt="Pin next to 16.3.x" src="https://img.shields.io/badge/Pin_next_to_16.3.x-2F6F5E?style=flat-square&labelColor=1F2328"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square&labelColor=1F2328"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01)
+> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01?action=pin"><img alt="Pin next to 16.3.x" src="https://img.shields.io/badge/Pin_next_to_16.3.x-2F6F5E?style=flat-square"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01)
 
 > [!CAUTION]
 > **INV-04 · The sitemap is the same wherever the site is built**
+>
 > `same commit: a local build lists 88 /features pages, an adapter build lists 0`
 >
 > ```text
-> request      ef45cf8d, same lockfile, two builds
-> from         the build:next script
-> next build   674 URLs, 88 under /features
-> adapter build586 URLs, 0 under /features
+> request        ef45cf8d, same lockfile, two builds
+> from           the build:next script
+> next build     674 URLs, 88 under /features
+> adapter build  586 URLs, 0 under /features
 > ```
 > **Found by** differential run · **Proved by** Dafny, at head the local and Vercel sitemaps differ as soon as there is one feature page
 >
-> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04?action=pin"><img alt="Pin next to 16.3.x" src="https://img.shields.io/badge/Pin_next_to_16.3.x-2F6F5E?style=flat-square&labelColor=1F2328"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square&labelColor=1F2328"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04)
+> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04?action=pin"><img alt="Pin next to 16.3.x" src="https://img.shields.io/badge/Pin_next_to_16.3.x-2F6F5E?style=flat-square"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04)
 
 > [!NOTE]
 > **INV-07 · Partner catalog pages are in the sitemap**: already failing before this upgrade, not blocking. `no /partners/catalog/<slug> URL in sitemap_www.xml, at base and at head`. [Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-07)

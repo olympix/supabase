@@ -19,23 +19,15 @@ flowchart LR
   y2["lib/rewrites.js:23<br/>/docs served by the docs zone, still next 15"]
   y3["next.config.mjs:86<br/>images: no imageSizes set"]
   y4["components/Products/DatabaseVisual.tsx:65<br/>next/image srcset includes w=16"]
-  t1["/blog<br/>RSC requests"]
-  t2["/partners/catalog<br/>RSC requests"]
-  t3["/blog/categories/product<br/>RSC requests"]
+  t1["/blog, /partners/catalog, /blog/categories/product<br/>RSC requests to server rendered pages"]
   t4["/_next/image?w=16<br/>5 image URLs"]
   INV01["INV-01 violated<br/>Open pages can navigate after a deploy"]:::bad
   INV14["INV-14 violated<br/>Images on open pages load after a deploy"]:::bad
   c1 --> y1
   c1 --> y2
   y1 --> t1
-  y1 --> t2
-  y1 --> t3
   y2 --> t1
-  y2 --> t2
-  y2 --> t3
   t1 --> INV01
-  t2 --> INV01
-  t3 --> INV01
   c2 --> y3
   c2 --> y4
   y3 --> t4
@@ -47,34 +39,36 @@ flowchart LR
 
 > [!CAUTION]
 > **INV-01 · Open pages can navigate after a deploy**
+>
 > `GET /partners/catalog from a next 15 tab returns 500 at head, 200 at base`
 >
 > ```text
-> request      GET /partners/catalog
->              RSC: 1
->              Next-Router-State-Tree: ["",{"children":["blog",{"children":["__PAGE__",{},null,null]},null,null]},null,null,true]
-> from         prefetch from a next 15.5.25 tab opened on /blog before the deploy
-> base 15.5.25 200  text/x-component
-> head 16.3.6  307 → 500  text/html
->              ⨯ Error: The router state header was sent but could not be parsed. (E10)
+> request       GET /partners/catalog
+>               RSC: 1
+>               Next-Router-State-Tree: ["",{"children":["blog",{"children":["__PAGE__",{},null,null]},null,null]},null,null,true]
+> from          prefetch from a next 15.5.25 tab opened on /blog before the deploy
+> base 15.5.25  200  text/x-component
+> head 16.3.6   307 → 500  text/html
+>               ⨯ Error: The router state header was sent but could not be parsed. (E10)
 > ```
 > **Found by** differential run · **Proved by** Dafny, rejected at head for every next 15 header whose top node carries the root layout flag
 >
-> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01?action=pin"><img alt="Pin next to 15.5.x" src="https://img.shields.io/badge/Pin_next_to_15.5.x-2F6F5E?style=flat-square&labelColor=1F2328"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square&labelColor=1F2328"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01)
+> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01?action=pin"><img alt="Pin next to 15.5.x" src="https://img.shields.io/badge/Pin_next_to_15.5.x-2F6F5E?style=flat-square"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-01)
 
 > [!CAUTION]
 > **INV-14 · Images on open pages load after a deploy**
+>
 > `GET /_next/image?…&w=16 returns 400 at head, 200 at base`
 >
 > ```text
-> request      GET /_next/image?url=%2Fimages%2Findex%2Fproducts%2Fdatabase-dark.png&w=16&q=100
-> from         srcset entry on the home page, rendered by 15.5.25 before the deploy
-> base 15.5.25 200  image/webp
-> head 16.3.6  400  "w" parameter (width) of 16 is not allowed
+> request       GET /_next/image?url=%2Fimages%2Findex%2Fproducts%2Fdatabase-dark.png&w=16&q=100
+> from          srcset entry on the home page, rendered by 15.5.25 before the deploy
+> base 15.5.25  200  image/webp
+> head 16.3.6   400  "w" parameter (width) of 16 is not allowed
 > ```
 > **Found by** static check, differential run
 >
-> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14?action=pin"><img alt="Pin next to 15.5.x" src="https://img.shields.io/badge/Pin_next_to_15.5.x-2F6F5E?style=flat-square&labelColor=1F2328"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square&labelColor=1F2328"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14)
+> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14?action=pin"><img alt="Pin next to 15.5.x" src="https://img.shields.io/badge/Pin_next_to_15.5.x-2F6F5E?style=flat-square"></a> <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14?action=change"><img alt="Change the invariant" src="https://img.shields.io/badge/Change_the_invariant-EAEEF2?style=flat-square"></a> &nbsp;[Details](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state/INV-14)
 
 <details><summary>14 invariants hold</summary>
 
