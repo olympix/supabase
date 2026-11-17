@@ -1,0 +1,51 @@
+name: Olympix
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  invariants:
+    name: Invariant check
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR: ${{ github.event.pull_request.number }}
+      RESULTS_REF: olympix-results
+    steps:
+      - name: Fetch the check result
+        run: |
+          for f in check.json comment.md; do
+            if ! gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$HEAD_SHA/$f?ref=$RESULTS_REF" > "$f"; then
+              echo "::error title=Olympix::No result for $HEAD_SHA yet"
+              exit 1
+            fi
+          done
+          jq -r '"\(.title). \(.summary)"' check.json
+
+      - name: Comment on the pull request
+        run: |
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.body | startswith("<!-- olympix-check -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@comment.md > /dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F body=@comment.md > /dev/null
+          fi
+
+      - name: Verdict
+        run: |
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.violations[] | "::error title=\(.id) violated::\(.name). \(.result)"' check.json
+          echo "Report: $(jq -r .report check.json)"
+          if [ "$(jq -r .conclusion check.json)" != "success" ]; then
+            echo "::error title=Olympix::$(jq -r .title check.json)"
+            exit 1
+          fi
