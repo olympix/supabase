@@ -1,7 +1,7 @@
 {
   "conclusion": "failure",
   "title": "2 invariants violated, merge blocked",
-  "summary": "`next` 15.5.25 → 16.3.6. 2 violated, 14 hold.",
+  "summary": "`next` 15.5.25 → 16.3.6. 2 violated, 14 hold, 1 behavior change to review.",
   "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state",
   "violations": [
     {
