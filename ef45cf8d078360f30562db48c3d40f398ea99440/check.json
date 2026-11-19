@@ -7,12 +7,12 @@
     {
       "id": "INV-01",
       "name": "Every /features page is in the sitemap",
-      "result": "sitemap_www.xml lists 0 of 88 /features pages at head, 88 of 88 at base"
+      "result": "At head, an adapter build, as on Vercel, lists none of the /features pages in sitemap_www.xml"
     },
     {
       "id": "INV-04",
       "name": "The sitemap is the same wherever the site is built",
-      "result": "same commit: a local build lists 88 /features pages, an adapter build lists 0"
+      "result": "At head, the local and the Vercel sitemap differ as soon as there is one feature page"
     }
   ]
 }

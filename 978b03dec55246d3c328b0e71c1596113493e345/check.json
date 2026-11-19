@@ -1,18 +1,13 @@
 {
   "conclusion": "failure",
-  "title": "2 invariants violated, merge blocked",
-  "summary": "`next` 15.5.25 → 16.3.6. 2 violated, 14 hold, 1 behavior change to review.",
+  "title": "1 invariant violated, merge blocked",
+  "summary": "`next` 15.5.25 → 16.3.6. 1 violated, 15 hold, 2 changes to review.",
   "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state",
   "violations": [
     {
       "id": "INV-01",
-      "name": "Open pages can navigate after a deploy",
-      "result": "GET /partners/catalog from a next 15 tab returns 500 at head, 200 at base"
-    },
-    {
-      "id": "INV-14",
-      "name": "Images on open pages load after a deploy",
-      "result": "GET /_next/image?…&w=16 returns 400 at head, 200 at base"
+      "name": "Links keep working on pages opened before a deploy",
+      "result": "`next` 16 rejects every header a Next 15 page sends when its top node carries the root layout flag"
     }
   ]
 }
