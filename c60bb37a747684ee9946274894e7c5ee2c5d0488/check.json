@@ -1,7 +1,7 @@
 {
   "conclusion": "success",
-  "title": "Passed: all 16 invariants hold",
-  "summary": "`next` 15.5.21 → 15.5.25. Checked against 16 invariants: all 16 hold.",
+  "title": "Passed: all 16 invariants held",
+  "summary": "`next` 15.5.21 → 15.5.25. Checked against 16 invariants: all 16 held.",
   "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-control",
   "violations": []
 }

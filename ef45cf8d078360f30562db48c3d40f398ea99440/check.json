@@ -1,17 +1,17 @@
 {
   "conclusion": "failure",
   "title": "Blocked: 2 invariants violated",
-  "summary": "`next` 16.3.6 → 16.4.3. Checked against 8 invariants: 2 violated, 6 hold.",
+  "summary": "`next` 16.3.6 → 16.4.3. Checked against 8 invariants: 2 violated, 6 held.",
   "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap",
   "violations": [
     {
       "id": "INV-01",
-      "name": "Every /features page is in the sitemap",
+      "name": "Invariant INV-01 violated: Every /features page is in the sitemap",
       "result": "At head, an adapter build, as on Vercel, lists none of the /features pages in sitemap_www.xml"
     },
     {
       "id": "INV-04",
-      "name": "The sitemap is the same wherever the site is built",
+      "name": "Invariant INV-04 violated: The sitemap is the same wherever the site is built",
       "result": "At head, the local and the Vercel sitemap differ as soon as there is one feature page"
     }
   ]
