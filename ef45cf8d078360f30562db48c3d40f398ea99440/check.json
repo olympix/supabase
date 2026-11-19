@@ -1,7 +1,7 @@
 {
   "conclusion": "failure",
-  "title": "2 invariants violated, merge blocked",
-  "summary": "`next` 16.3.6 → 16.4.3. 2 violated, 6 hold, 1 already failing before this upgrade.",
+  "title": "Blocked: 2 invariants violated",
+  "summary": "`next` 16.3.6 → 16.4.3. Checked against 8 invariants: 2 violated, 6 hold.",
   "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap",
   "violations": [
     {
