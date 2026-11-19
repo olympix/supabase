@@ -8,7 +8,7 @@
 | `next` | 15.5.21 | 15.5.25 | patch |
 | `@next/env, @next/swc-*` (transitive) | 15.5.21 | 15.5.25 | patch |
 
-### All 16 invariants held
+<details><summary><b>All 16 invariants held</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
@@ -28,5 +28,7 @@
 | INV-14 | [Images keep loading on pages opened before a deploy](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-control/INV-14) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | INV-15 | [Image qualities 75, 80, 100 accepted](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-control/INV-15) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | INV-16 | [Remote images load](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-control/INV-16) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+
+</details>
 
 <sub>[Full report](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-control) · checked `c60bb37` against `c9e0359` · 16 invariants sourced from `c9e0359`</sub>

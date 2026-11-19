@@ -66,7 +66,7 @@ inv_attempts.dfy(16,55): Related location: this is the postcondition that could 
 <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04"><img alt="Open INV-04 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-04.png"></a>
 
 
-### Invariants · 2 violated, 6 held, 1 not checked
+<details><summary><b>9 invariants · 2 violated, 6 held, 1 not checked</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
@@ -76,11 +76,13 @@ inv_attempts.dfy(16,55): Related location: this is the postcondition that could 
 | INV-04 | [The sitemap is the same wherever the site is built](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
 | INV-05 | [Posts, stories, events and alternatives listed](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-05) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | INV-06 | [Static App Router pages listed](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-06) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-07 | [Partner catalog pages are in the sitemap](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-07) | <img alt="Not checked" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-unchecked.png"><sup>*</sup> |
 | INV-08 | [Redirects, rewrites and headers compile the same](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-08) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | INV-09 | [Image settings unchanged](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-09) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-07 | [Partner catalog pages are in the sitemap](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-07) | <img alt="Not checked" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-not-checked.png"> |
 
-<sup>*</sup> Not checked: this upgrade does not change code these invariants cover, so they were not checked on this PR.
+<img alt="Not checked" height="14" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-not-checked.png"> Not checked: this upgrade does not change code these invariants cover, so they were not checked on this PR.
+
+</details>
 
 <details><summary>Verifier output</summary>
 
