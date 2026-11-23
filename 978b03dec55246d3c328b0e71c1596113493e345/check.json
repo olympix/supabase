@@ -2,7 +2,7 @@
   "conclusion": "failure",
   "title": "Blocked: 1 invariant violated",
   "summary": "`next` 15.5.25 → 16.3.6. Checked against 16 invariants: 1 violated, 15 held.",
-  "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-router-state",
+  "report": "https://invariants.olympix.security/#/pr/supabase-router-state",
   "violations": [
     {
       "id": "INV-01",

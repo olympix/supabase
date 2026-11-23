@@ -2,7 +2,7 @@
   "conclusion": "failure",
   "title": "Blocked: 2 invariants violated",
   "summary": "`next` 16.3.6 → 16.4.3. Checked against 8 invariants: 2 violated, 6 held.",
-  "report": "https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap",
+  "report": "https://invariants.olympix.security/#/pr/supabase-sitemap",
   "violations": [
     {
       "id": "INV-01",

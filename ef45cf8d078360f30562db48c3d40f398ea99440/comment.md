@@ -1,5 +1,5 @@
 <!-- olympix-check -->
-<a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap"><img alt="Olympix: Blocked · 2 violations" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/status-blocked-2.png"></a>&nbsp;<a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap"><img alt="Open the report in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-report.png"></a>
+<a href="https://invariants.olympix.security/#/pr/supabase-sitemap"><img alt="Olympix: Blocked · 2 violations" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/status-blocked-2.png"></a>&nbsp;<a href="https://invariants.olympix.security/#/pr/supabase-sitemap"><img alt="Open the report in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-report.png"></a>
 
 **Dependencies upgraded**
 
@@ -11,7 +11,7 @@
 
 ### 2 invariants violated
 
-#### <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-01 · Every /features page is in the sitemap
+#### <a href="https://invariants.olympix.security/#/pr/supabase-sitemap/INV-01"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-01 · Every /features page is in the sitemap
 
 At head, an adapter build, as on Vercel, lists none of the /features pages in sitemap_www.xml.
 
@@ -35,9 +35,9 @@ inv_attempts.dfy(9,51): Related location: this is the postcondition that could n
 
 **Found by** Dafny
 
-<a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01"><img alt="Open INV-01 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-01.png"></a>
+<a href="https://invariants.olympix.security/#/pr/supabase-sitemap/INV-01"><img alt="Open INV-01 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-01.png"></a>
 
-#### <a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-04 · The sitemap is the same wherever the site is built
+#### <a href="https://invariants.olympix.security/#/pr/supabase-sitemap/INV-04"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-04 · The sitemap is the same wherever the site is built
 
 At head, the local and the Vercel sitemap differ as soon as there is one feature page.
 
@@ -63,22 +63,22 @@ inv_attempts.dfy(16,55): Related location: this is the postcondition that could 
 
 **Found by** Dafny
 
-<a href="https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04"><img alt="Open INV-04 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-04.png"></a>
+<a href="https://invariants.olympix.security/#/pr/supabase-sitemap/INV-04"><img alt="Open INV-04 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-04.png"></a>
 
 
 <details><summary><b>9 invariants · 2 violated, 6 held, 1 not checked</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
-| INV-01 | [Every /features page is in the sitemap](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-01) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| INV-02 | [Other sitemap entries unchanged](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-02) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-03 | [Every /features page is prerendered](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-03) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-04 | [The sitemap is the same wherever the site is built](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-04) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| INV-05 | [Posts, stories, events and alternatives listed](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-05) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-06 | [Static App Router pages listed](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-06) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-08 | [Redirects, rewrites and headers compile the same](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-08) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-09 | [Image settings unchanged](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-09) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-07 | [Partner catalog pages are in the sitemap](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap/INV-07) | <img alt="Not checked" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-not-checked.png"> |
+| INV-01 | [Every /features page is in the sitemap](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-01) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| INV-02 | [Other sitemap entries unchanged](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-02) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-03 | [Every /features page is prerendered](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-03) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-04 | [The sitemap is the same wherever the site is built](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-04) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| INV-05 | [Posts, stories, events and alternatives listed](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-05) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-06 | [Static App Router pages listed](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-06) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-08 | [Redirects, rewrites and headers compile the same](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-08) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-09 | [Image settings unchanged](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-09) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| INV-07 | [Partner catalog pages are in the sitemap](https://invariants.olympix.security/#/pr/supabase-sitemap/INV-07) | <img alt="Not checked" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-not-checked.png"> |
 
 <img alt="Not checked" height="14" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-not-checked.png"> Not checked: this upgrade does not change code these invariants cover, so they were not checked on this PR.
 
@@ -178,4 +178,4 @@ Dafny program verifier finished with 0 verified, 2 errors
 
 </details>
 
-<sub>[Full report](https://claude.ai/artifact/9SqRnD8Gn7ZGhW56GmLEKC#/pr/supabase-sitemap) · checked `ef45cf8` against `d4b9d12` · 9 invariants sourced from `d4b9d12`</sub>
+<sub>[Full report](https://invariants.olympix.security/#/pr/supabase-sitemap) · checked `ef45cf8` against `d4b9d12` · 9 invariants sourced from `d4b9d12`</sub>
