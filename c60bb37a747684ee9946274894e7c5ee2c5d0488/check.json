@@ -2,6 +2,6 @@
   "conclusion": "success",
   "title": "Passed: all 16 invariants held",
   "summary": "`next` 15.5.21 → 15.5.25. Checked against 16 invariants: all 16 held.",
-  "report": "https://invariants.olympix.security/#/pr/supabase-control",
+  "report": "https://demo-invariants.olympix.security/#/pr/supabase-control",
   "violations": []
 }
