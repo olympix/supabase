@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+ ✓ tests/pages/sign-up.test.tsx > SignUpPage > hides social sign-up options after email sign-up succeeds 79ms
+ ✓ tests/pages/sign-up.test.tsx > SignUpPage > hides the focused provider after email sign-up succeeds 48ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:54:47
+   Duration  2.04s (import 45%, transform 34%, environment 9%, tests 6%, setup 5%)
+
+JSON report written to /work/reports/head-sign-up.json
+exit 0

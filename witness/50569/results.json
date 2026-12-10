@@ -51,6 +51,9 @@
       "return_to_destinations": "lib/gotrue.test.ts and lib/sign-in-destinations.test.ts: 22/22 pass at base and at head, same cases. getReturnToPath itself is unchanged; the break is that the recovery-code path calls it in the forgot-password flow."
     },
     {
+      "sign_up_page": "tests/pages/sign-up.test.tsx: 2/2 pass at base and at head, same cases."
+    },
+    {
       "what_ci_saw": "At head the only tests under SignIn/ and Account/TOTPFactors/ are the two TOTPFactors modal suites (4/4 pass). #50569 added SignInRecoveryCodeForm with no test, so CI was green."
     },
     {
@@ -1085,6 +1088,54 @@
         {
           "file": "apps/studio/lib/sign-in-destinations.test.ts",
           "name": "does not resolve a destination for unknown or missing ids",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "base",
+      "sha": "ced974e0730d91a189264c9a413997f534a0702c",
+      "suite": "sign_up_page",
+      "description": "apps/studio/tests/pages/sign-up.test.tsx, unmodified (reached through SignInLayout).",
+      "log": "logs/base-sign-up.txt",
+      "passed": 2,
+      "failed": 0,
+      "total": 2,
+      "tests": [
+        {
+          "file": "apps/studio/tests/pages/sign-up.test.tsx",
+          "name": "hides social sign-up options after email sign-up succeeds",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/tests/pages/sign-up.test.tsx",
+          "name": "hides the focused provider after email sign-up succeeds",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "sign_up_page",
+      "description": "apps/studio/tests/pages/sign-up.test.tsx, unmodified (reached through SignInLayout).",
+      "log": "logs/head-sign-up.txt",
+      "passed": 2,
+      "failed": 0,
+      "total": 2,
+      "tests": [
+        {
+          "file": "apps/studio/tests/pages/sign-up.test.tsx",
+          "name": "hides social sign-up options after email sign-up succeeds",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/tests/pages/sign-up.test.tsx",
+          "name": "hides the focused provider after email sign-up succeeds",
           "status": "passed",
           "failure": null
         }
