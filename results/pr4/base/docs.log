@@ -1,0 +1,386 @@
+
+ RUN  v5.0.0 /work/supabase/apps/docs
+
+ ✓ lib/json-ld.test.ts (8 tests) 5ms
+ ✓ app/api/graphql/validators.test.ts (9 tests) 8ms
+ ✓ lib/octokit.auth.test.ts (8 tests) 6ms
+ ✓ internals/internal-links.test.ts (21 tests) 8ms
+ ✓ app/api/revalidate/route.test.ts (7 tests) 14ms
+ ✓ proxy.test.ts (22 tests) 14ms
+ ✓ lib/md-alternates.test.ts (4 tests) 46ms
+ ✓ features/directives/Show.test.ts (7 tests) 18ms
+ ✓ app/api/crawlers/route.test.ts (5 tests) 24ms
+ ✓ data/monitoring-agents.utils.test.ts (8 tests) 4ms
+ ↓ scripts/build-reference-content.test.ts (2 tests | 2 skipped)
+ ✓ lib/content-listings.test.ts (26 tests) 6ms
+ ✓ lib/partials.utils.test.ts (10 tests) 4ms
+ ✓ lib/mdx/plugins/remarkAdmonition.test.ts (2 tests) 33ms
+ ✓ features/ui/CodeBlock/CodeBlock.test.tsx (7 tests) 43ms
+ ✓ internals/markdown-schema/PromptPanel.test.ts (3 tests) 3ms
+ ✓ internals/markdown-schema/AgentSetup.test.ts (7 tests) 27ms
+ ✓ features/directives/Partial.test.ts (10 tests) 32ms
+ ✓ lib/custom-content/getCustomContent.test.ts (2 tests) 14ms
+ ✓ internals/markdown-schema/AiPrompt.test.ts (7 tests) 14ms
+ ✓ internals/markdown-schema/AgentWatchSchedule.test.ts (2 tests) 2ms
+stderr | app/api/search/fts/route.test.ts > /api/search/fts > returns 500 when the RPC errors
+Error running docs full-text search: { message: 'boom' }
+
+ ✓ app/api/search/fts/route.test.ts (4 tests) 8ms
+ ✓ features/IaNav/useIaNavVariant.test.ts (6 tests) 15ms
+ ✓ app/api/graphql/tests/searchDocs.test.ts (6 tests) 23ms
+ ✓ app/api/graphql/route.test.ts (9 tests) 19ms
+ ✓ features/SearchV2/useSearchV2Variant.test.ts (4 tests) 10ms
+ ✓ lib/md-to-plain-text.test.ts (2 tests) 5ms
+stderr | app/api/search/embeddings/route.test.ts > /api/search/embeddings > propagates the upstream status on error
+Error running docs embeddings search: { error: 'boom' }
+
+ ✓ app/api/search/embeddings/route.test.ts (3 tests) 8ms
+ ✓ internals/markdown-sources.test.ts (2 tests) 2ms
+ ✓ app/guides/getting-started/ai-skills/AiSkills.utils.test.ts (4 tests) 3ms
+ ✓ features/directives/CodeTabs.test.ts (3 tests) 9ms
+ ✓ components/SharedData.utils.test.ts (1 test) 8ms
+ ✓ features/directives/CodeSample.test.ts (15 tests) 378ms
+   ✓ $CodeSample (13)
+     ✓ convertToJs option (4)
+       ✓ should convert TypeScript to JavaScript when convertToJs is true 342ms
+ ✓ features/recommendations/NotFound.client.test.tsx (4 tests) 145ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ features/SearchV2/SearchV2.telemetry.test.tsx (29 tests) 793ms
+ ❯ app/api/graphql/tests/errors.test.ts (2 tests | 2 failed) 10006ms
+   ❯ /api/graphql error (2)
+     × returns the error matching given error code and service 5004ms
+     × returns error if no matching error exists 5000ms
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > returns empty list when paginating past available results
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > returns empty list when paginating past available results
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > supports backward pagination with last
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > filters by service when service argument is provided
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > supports service filtering with pagination
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+stderr | app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > filters by code when code argument is provided
+Error resolving errors: ApiError: Failed to resolve error codes: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:82:15
+    at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+    at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:80:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+    at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+    at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+    at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5)
+    at async Promise.all (index 0)
+    at handleGraphQLRequest (/work/supabase/apps/docs/app/api/graphql/route.ts:136:18) {
+  source: CollectionQueryError: Failed to fetch count and collection: CountError: TypeError: fetch failed: CollectionError: TypeError: fetch failed
+      at CollectionQueryError.fromErrors (/work/supabase/apps/docs/app/api/utils.ts:117:12)
+      at /work/supabase/apps/docs/resources/error/errorModel.ts:130:37
+      at Result.mapError (/work/supabase/apps/docs/features/helpers.fn.ts:123:25)
+      at ErrorModel.loadErrors (/work/supabase/apps/docs/resources/error/errorModel.ts:129:8)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at fetch (/work/supabase/apps/docs/resources/error/errorResolver.ts:73:26)
+      at GraphQLCollectionBuilder.create (/work/supabase/apps/docs/resources/utils/connections.ts:292:13)
+      at /work/supabase/apps/docs/resources/error/errorResolver.ts:88:16
+      at Result.tryCatchFlat (/work/supabase/apps/docs/features/helpers.fn.ts:80:14)
+      at resolveErrors (/work/supabase/apps/docs/resources/error/errorResolver.ts:66:5) {
+    queryErrors: { count: [Object], data: [Object] }
+  },
+  details: undefined
+}
+
+ ❯ app/api/graphql/tests/errors.collection.test.ts (9 tests | 9 failed) 45021ms
+   ❯ /api/graphql errors collection (9)
+     × returns a list of errors with pagination info 5004ms
+     × supports cursor-based pagination 5002ms
+     × returns empty list when paginating past available results 5002ms
+     × supports backward pagination with last 5001ms
+     × filters by service when service argument is provided 5002ms
+     × supports service filtering with pagination 5001ms
+     × filters by code when code argument is provided 5003ms
+     × filters by both service and code when both arguments are provided 5001ms
+     × returns empty list when code filter matches no errors 5002ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > returns a list of errors with pagination info
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:6:3
+      4|
+      5| describe('/api/graphql errors collection', () => {
+      6|   it('returns a list of errors with pagination info', async () => {
+       |   ^
+      7|     // Get the expected order of errors from the database
+      8|     const { data: dbErrors } = await supabase()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > supports cursor-based pagination
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:77:3
+     75|   })
+     76|
+     77|   it('supports cursor-based pagination', async () => {
+       |   ^
+     78|     const firstPageQuery = `
+     79|       query {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > returns empty list when paginating past available results
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:144:3
+    142|   })
+    143|
+    144|   it('returns empty list when paginating past available results', asyn…
+       |   ^
+    145|     // Base64 encode the UUID that's guaranteed to be after any real d…
+    146|     const afterCursor = Buffer.from('ffffffff-ffff-ffff-ffff-fffffffff…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > supports backward pagination with last
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:180:3
+    178|   })
+    179|
+    180|   it('supports backward pagination with last', async () => {
+       |   ^
+    181|     const lastPageQuery = `
+    182|       query {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > filters by service when service argument is provided
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:245:3
+    243|   })
+    244|
+    245|   it('filters by service when service argument is provided', async () …
+       |   ^
+    246|     // First, get all errors to check we have errors from different se…
+    247|     const allErrorsQuery = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > supports service filtering with pagination
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:294:3
+    292|   })
+    293|
+    294|   it('supports service filtering with pagination', async () => {
+       |   ^
+    295|     const firstPageQuery = `
+    296|       query {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > filters by code when code argument is provided
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:357:3
+    355|   })
+    356|
+    357|   it('filters by code when code argument is provided', async () => {
+       |   ^
+    358|     // First, get the first error code from the database to test with
+    359|     const { data: dbErrors } = await supabase()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > filters by both service and code when both arguments are provided
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:395:3
+    393|   })
+    394|
+    395|   it('filters by both service and code when both arguments are provide…
+       |   ^
+    396|     // Get an error that exists for AUTH service
+    397|     const { data: authError } = await supabase()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.collection.test.ts > /api/graphql errors collection > returns empty list when code filter matches no errors
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.collection.test.ts:436:3
+    434|   })
+    435|
+    436|   it('returns empty list when code filter matches no errors', async ()…
+       |   ^
+    437|     const nonExistentCodeQuery = `
+    438|       query {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.test.ts > /api/graphql error > returns the error matching given error code and service
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.test.ts:5:3
+      3|
+      4| describe('/api/graphql error', () => {
+      5|   it('returns the error matching given error code and service', async …
+       |   ^
+      6|     const errorQuery = `
+      7|       query {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  app/api/graphql/tests/errors.test.ts > /api/graphql error > returns error if no matching error exists
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ app/api/graphql/tests/errors.test.ts:34:3
+     32|   })
+     33|
+     34|   it('returns error if no matching error exists', async () => {
+       |   ^
+     35|     vi.spyOn(console, 'error').mockImplementation(() => {})
+     36|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed | 34 passed | 1 skipped (37)
+      Tests  11 failed | 267 passed | 2 skipped (280)
+   Start at  18:27:00
+   Duration  46.15s (tests 81%, import 11%, transform 5%, environment 2%)
+
+JSON report written to /work/results/pr4/base/docs.json
+exit 1

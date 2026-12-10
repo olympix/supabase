@@ -1,0 +1,82 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/www
+
+ ✓ |unit| ../../packages/common/sentry.test.ts (24 tests) 5ms
+ ✓ |unit| lib/blog-images.test.ts (10 tests) 3ms
+ ✓ |unit| lib/compute-project-ref.test.ts (19 tests) 3ms
+ ✓ |unit| scripts/lib/githubStars.test.ts (16 tests) 5ms
+ ✓ |unit| canonical.test.ts (8 tests) 2ms
+ ✓ |unit| lib/cross-zone.test.ts (12 tests) 60ms
+ ✓ |unit| ard-catalog.test.ts (5 tests) 6ms
+ ✓ |unit| md-alternates.test.ts (7 tests) 13ms
+ ✓ |unit| lib/posts.test.ts (4 tests) 3ms
+ ✓ |unit| lib/changelog-entries-core.test.ts (8 tests) 7ms
+ ✓ |unit| proxy.test.ts (43 tests) 13ms
+ ✓ |unit| eslint-rules/no-cross-zone-link.test.ts (9 tests) 22ms
+ ✓ |unit| lib/helpers.test.ts (3 tests) 1ms
+ ✓ |unit| app/(home)/_components/logos/PublicityLogos.test.ts (1 test) 2ms
+ ✓ |unit| next.config.test.ts (5 tests) 151ms
+stderr | scripts/lib/__tests__/mdxToMarkdown.test.mjs > mdxBodyToMarkdown > flattens unknown inline JSX to text, preserving inner content
+  ⚠ Unknown JSX components stripped: Mystery
+
+ ✓ |unit| scripts/lib/__tests__/mdxToMarkdown.test.mjs (12 tests) 16ms
+stderr | lib/sentry-capture.test.tsx > app router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+ ✓ |sentry-browser| lib/sentry-capture.test.tsx (6 tests) 81ms
+ ✓ |unit| generate-sitemap.test.ts (34 tests) 1926ms
+   ✓ generate-sitemap against the repo content (1)
+     ✓ dates every blog, alternatives, and customers file without throwing 459ms
+ ✓ |unit| turbo-build.test.ts (13 tests) 18405ms
+   ✓ www deployment build lifecycle (13)
+     ✓ builds fresh artifacts before uploading them 2592ms
+     ✓ restores compiled assets and sitemaps and still uploads on a cache hit 1247ms
+     ✓ invalidates compilation when an input changes: {"FIXTURE_CONTENT":"content-v2"} 1451ms
+     ✓ invalidates compilation when an input changes: {"FIXTURE_DOCS":"docs-v2"} 1414ms
+     ✓ invalidates compilation when an input changes: {"FIXTURE_SKILLS":"skills-v2"} 1389ms
+     ✓ invalidates compilation when an input changes: {"NEXT_PUBLIC_NEW_SETTING":"new-value"} 1404ms
+     ✓ invalidates compilation when an input changes: {"VERCEL_GIT_COMMIT_SHA":"2222222222222222222222222222222222222222"} 1408ms
+     ✓ invalidates compilation when a shared package changes 1411ms
+     ✓ invalidates compilation when a local environment file changes 1410ms
+     ✓ invalidates compilation when the imported Studio component changes 1455ms
+     ✓ also refreshes content and uploads through the root Turbo build 1321ms
+     ✓ does not upload after an earlier build stage fails: {"FIXTURE_FAIL_PREPARE":"1"} 530ms
+     ✓ does not upload after an earlier build stage fails: {"NEXT_PUBLIC_FIXTURE_FAIL_BUILD":"1"} 1365ms
+
+ Test Files  19 passed (19)
+      Tests  239 passed (239)
+   Start at  18:24:44
+   Duration  18.71s (tests 87%, transform 9%, import 3%, environment 1%)
+
+JSON report written to /work/results/pr3/head/www.json
+exit 0

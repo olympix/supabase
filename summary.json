@@ -1,0 +1,267 @@
+{
+ "commits": {
+  "pr3": {
+   "base": "6957daa3b700482262b8e249ad7dc8b7aafbeb16",
+   "head": "978b03dec55246d3c328b0e71c1596113493e345"
+  },
+  "pr4": {
+   "base": "d4b9d1240c39ad3918e1d80366b3f49b10c49b93",
+   "head": "ef45cf8d078360f30562db48c3d40f398ea99440"
+  },
+  "pr5": {
+   "base": "c9e035910df8eb0e26a6368b59c0833b58475426",
+   "head": "c60bb37a747684ee9946274894e7c5ee2c5d0488"
+  }
+ },
+ "environment": {
+  "node": "v24.18.0",
+  "pnpm": "11.13.1",
+  "vitest": "5.0.0",
+  "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+  "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+ },
+ "results": {
+  "pr5": {
+   "head": {
+    "www": {
+     "numTotalTests": 145,
+     "numPassedTests": 145,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "docs": {
+     "numTotalTests": 212,
+     "numPassedTests": 199,
+     "numFailedTests": 11,
+     "numPendingTests": 2,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "dev-tools": {
+     "numTotalTests": 35,
+     "numPassedTests": 34,
+     "numFailedTests": 1,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "studio": {
+     "numTotalTests": 6666,
+     "numPassedTests": 6666,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-patterns": {
+     "numTotalTests": 250,
+     "numPassedTests": 250,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-library": {
+     "numTotalTests": 27,
+     "numPassedTests": 27,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   },
+   "base": {
+    "www": {
+     "numTotalTests": 145,
+     "numPassedTests": 145,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "docs": {
+     "numTotalTests": 212,
+     "numPassedTests": 199,
+     "numFailedTests": 11,
+     "numPendingTests": 2,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "dev-tools": {
+     "numTotalTests": 35,
+     "numPassedTests": 34,
+     "numFailedTests": 1,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "studio": {
+     "numTotalTests": 6666,
+     "numPassedTests": 6666,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-patterns": {
+     "numTotalTests": 250,
+     "numPassedTests": 250,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-library": {
+     "numTotalTests": 27,
+     "numPassedTests": 27,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   }
+  },
+  "pr3": {
+   "head": {
+    "www": {
+     "numTotalTests": 239,
+     "numPassedTests": 239,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   },
+   "base": {
+    "www": {
+     "numTotalTests": 239,
+     "numPassedTests": 239,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   }
+  },
+  "pr4": {
+   "head": {
+    "www": {
+     "numTotalTests": 248,
+     "numPassedTests": 248,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "docs": {
+     "numTotalTests": 280,
+     "numPassedTests": 267,
+     "numFailedTests": 11,
+     "numPendingTests": 2,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "dev-tools": {
+     "numTotalTests": 35,
+     "numPassedTests": 34,
+     "numFailedTests": 1,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "studio": {
+     "numTotalTests": 9151,
+     "numPassedTests": 9151,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "kb": {
+     "numTotalTests": 79,
+     "numPassedTests": 79,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-patterns": {
+     "numTotalTests": 317,
+     "numPassedTests": 317,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-library": {
+     "numTotalTests": 64,
+     "numPassedTests": 64,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   },
+   "base": {
+    "www": {
+     "numTotalTests": 248,
+     "numPassedTests": 248,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "docs": {
+     "numTotalTests": 280,
+     "numPassedTests": 267,
+     "numFailedTests": 11,
+     "numPendingTests": 2,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "dev-tools": {
+     "numTotalTests": 35,
+     "numPassedTests": 34,
+     "numFailedTests": 1,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": false
+    },
+    "studio": {
+     "numTotalTests": 9151,
+     "numPassedTests": 9151,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "kb": {
+     "numTotalTests": 79,
+     "numPassedTests": 79,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-patterns": {
+     "numTotalTests": 317,
+     "numPassedTests": 317,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    },
+    "ui-library": {
+     "numTotalTests": 64,
+     "numPassedTests": 64,
+     "numFailedTests": 0,
+     "numPendingTests": 0,
+     "numTodoTests": 0,
+     "success": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.0 /work/supabase/apps/ui-library
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination /oauth/consent?authorization_id=request-123 before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination /agents?tab=connected&sort=name#tools before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination null before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination  before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination https://evil.example/agents before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination //evil.example/agents before sign-up
+undefined
+
+ ✓ tests/headless-app.test.tsx (7 tests) 43ms
+stdout | tests/sign-up-redirect.test.tsx > Sign-up redirects with immediate session: false > validates destination /\evil.example/agents before sign-up
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination /agents
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination //evil.example/agents
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination /\evil.example/agents
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination https://evil.example/agents
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination https://app.example.com.evil.example/agents
+undefined
+
+stdout | tests/sign-up-redirect.test.tsx > validates confirmation destination https://app.example.com//evil.example/agents
+undefined
+
+ ✓ tests/sign-up-redirect.test.tsx (20 tests) 60ms
+
+ Test Files  2 passed (2)
+      Tests  27 passed (27)
+   Start at  18:36:56
+   Duration  1.22s (import 59%, transform 20%, environment 16%, tests 4%)
+
+JSON report written to /work/results/pr5/head/ui-library.json
+exit 0

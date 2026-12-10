@@ -1,0 +1,137 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/packages/ui-patterns
+
+ ✓ src/form/KeyValueFieldArray/validation.test.ts (8 tests) 2ms
+ ✓ src/CommandMenu/internal/state/commandsStates.test.ts (9 tests) 4ms
+ ✓ src/CommandMenu/prepackaged/ai/useAiChat.test.ts (12 tests) 3ms
+ ✓ src/CodeBlock/CodeBlock.highlight.test.ts (6 tests) 20ms
+ ✓ src/FilterBar/menuItems.test.ts (18 tests) 4ms
+ ✓ src/FilterBar/utils.test.ts (64 tests) 7ms
+ ✓ src/CommandMenu/api/CommandProvider.navigation.test.tsx (6 tests) 138ms
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when component unmounts and remounts
+The current testing environment is not configured to support act(...)
+
+ ✓ src/CommandMenu/internal/state/pagesState.test.ts (10 tests) 3ms
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when component unmounts and remounts
+The current testing environment is not configured to support act(...)
+
+ ✓ src/FilterBar/hooks.test.ts (7 tests) 14ms
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters multiple commands when component unmounts
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when enabled changes
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when enabled changes
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > reregisters commands when dependencies change
+The current testing environment is not configured to support act(...)
+
+ ✓ src/McpUrlBuilder/utils/getMcpIconSrc.test.ts (6 tests) 2ms
+ ✓ src/CommandMenu/api/hooks/commandsHooks.test.tsx (7 tests) 260ms
+ ✓ src/CodeBlock/CodeBlock.tokens.test.ts (3 tests) 2ms
+ ✓ src/CodeBlock/CodeBlockFrame.test.tsx (2 tests) 29ms
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters a page on dismount
+The current testing environment is not configured to support act(...)
+
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnRouteChange > effectively closes the sheet on route change when shouldCloseOnRouteChange is true
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters and reregisters a page if disabled toggled
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters and reregisters a page if disabled toggled
+The current testing environment is not configured to support act(...)
+
+ ✓ src/CommandMenu/api/hooks/pagesHooks.test.tsx (4 tests) 144ms
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnRouteChange > effectively does NOT close the sheet on route change when shouldCloseOnRouteChange is false
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnViewportResize > effectively closes the sheet on viewport resize when shouldCloseOnViewportResize is true
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+ ✓ src/Admonition/Admonition.test.tsx (10 tests) 191ms
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnViewportResize > effectively does NOT close the sheet on viewport resize when shouldCloseOnViewportResize is false
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/Dialogs/TextConfirmModal.test.tsx > TextConfirmModal > requires users to enter the confirmation text
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ src/MobileSheetNav/MobileSheetNav.test.tsx (8 tests) 293ms
+stderr | src/Dialogs/TextConfirmModal.test.tsx > TextConfirmModal > calls the confirm callback when users submit the form successfully
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ src/Table/TanStackTableHeadSort.test.tsx (3 tests) 359ms
+ ✓ src/Toc/toc-menu.test.tsx (5 tests) 262ms
+stderr | src/Dialogs/TextConfirmModal.test.tsx > TextConfirmModal > calls the confirm callback when users cancel
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | src/Dialogs/TextConfirmModal.test.tsx > TextConfirmModal > resets its state when closed
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ src/Toc/toc.test.tsx (4 tests) 132ms
+stderr | src/Dialogs/TextConfirmModal.test.tsx > TextConfirmModal > resets its state when closed
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ src/Dialogs/TextConfirmModal.test.tsx (4 tests) 592ms
+ ✓ src/CommandMenu/prepackaged/ThemeSwitcher.test.tsx (7 tests) 435ms
+   ✓ useThemeSwitcherCommands (7)
+     ✓ direct theme commands call setTheme and close the command menu 335ms
+ ✓ src/CodeBlock/CodeBlockControls.test.tsx (3 tests) 223ms
+ ✓ src/McpUrlBuilder/utils/getMcpUrl.test.ts (3 tests) 2ms
+ ✓ src/CommandMenu/api/sortSectionsByRelevance.test.ts (2 tests) 2ms
+ ✓ src/form/KeyValueFieldArray/KeyValueFieldArray.test.tsx (6 tests) 882ms
+   ✓ KeyValueFieldArray (6)
+     ✓ supports preset actions that append one or multiple rows 354ms
+ ✓ src/multi-select/multi-select.test.tsx (15 tests) 835ms
+ ✓ src/form/SingleValueFieldArray/SingleValueFieldArray.test.tsx (19 tests) 1085ms
+ ✓ src/CommandMenu/internal/state/viewState.test.ts (4 tests) 3ms
+ ✓ src/MultipleCodeBlock/index.test.tsx (2 tests) 157ms
+ ✓ src/SkipToContent/SkipToContent.test.tsx (4 tests) 110ms
+ ✓ src/McpUrlBuilder/types.test.ts (19 tests) 2ms
+ ✓ src/FilterBar/DefaultCommandList.test.tsx (3 tests) 18ms
+ ✓ src/CodeBlock/CodeBlockAnnotation.test.tsx (2 tests) 112ms
+ ✓ src/Row/index.test.ts (4 tests) 1ms
+ ✓ src/Dialogs/ConfirmationModal.test.tsx (2 tests) 152ms
+ ✓ src/SelectionListState/SelectionListState.test.tsx (1 test) 13ms
+ ✓ src/CodeBlock/CodeBlock.test.tsx (1 test) 66ms
+ ✓ src/FilterBar/FilterBar.test.tsx (18 tests) 2397ms
+   ✓ FilterBar (18)
+     ✓ keeps a custom picker value formatted while active and stores the selected raw value 579ms
+ ✓ src/McpUrlBuilder/McpConfigPanel.test.tsx (6 tests) 1941ms
+   ✓ McpConfigPanel opt-out transitions (6)
+     ✓ permanently clears cost opt-outs when a connection becomes project scoped 436ms
+     ✓ does not restore execute_sql after removing and readding Database 383ms
+     ✓ does not restore create_branch after removing and readding Account 327ms
+     ✓ does not restore create_branch after removing and readding Branching 303ms
+
+ Test Files  39 passed (39)
+      Tests  317 passed (317)
+   Start at  18:31:25
+   Duration  5.54s (import 42%, environment 22%, tests 15%, transform 12%, setup 9%)
+
+    Isolate  39 workers spawned · ~468ms startup each (spawn + environment, per file)
+             at least ~606ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /work/results/pr4/head/ui-patterns.json
+exit 0

@@ -1,0 +1,100 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/packages/ui-patterns
+
+ ✓ src/form/KeyValueFieldArray/validation.test.ts (8 tests) 3ms
+ ✓ src/FilterBar/menuItems.test.ts (9 tests) 2ms
+ ✓ src/CommandMenu/internal/state/pagesState.test.ts (10 tests) 3ms
+ ✓ src/FilterBar/utils.test.ts (62 tests) 6ms
+ ✓ src/CommandMenu/internal/state/commandsStates.test.ts (9 tests) 6ms
+ ✓ src/CommandMenu/prepackaged/ai/useAiChat.test.ts (12 tests) 3ms
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when component unmounts and remounts
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when component unmounts and remounts
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters multiple commands when component unmounts
+The current testing environment is not configured to support act(...)
+
+ ✓ src/FilterBar/hooks.test.ts (7 tests) 11ms
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when enabled changes
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > unregisters and reregisters a command when enabled changes
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/commandsHooks.test.tsx > useRegisterCommand > reregisters commands when dependencies change
+The current testing environment is not configured to support act(...)
+
+ ✓ src/McpUrlBuilder/utils/getMcpIconSrc.test.ts (6 tests) 2ms
+ ✓ src/CommandMenu/api/hooks/commandsHooks.test.tsx (7 tests) 246ms
+ ✓ src/McpUrlBuilder/types.test.ts (18 tests) 3ms
+ ✓ src/Banners/Select26Promotion.test.ts (4 tests) 10ms
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnRouteChange > effectively closes the sheet on route change when shouldCloseOnRouteChange is true
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters a page on dismount
+The current testing environment is not configured to support act(...)
+
+ ✓ src/SkipToContent/SkipToContent.test.tsx (4 tests) 103ms
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnRouteChange > effectively does NOT close the sheet on route change when shouldCloseOnRouteChange is false
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters and reregisters a page if disabled toggled
+The current testing environment is not configured to support act(...)
+
+stderr | src/CommandMenu/api/hooks/pagesHooks.test.tsx > useRegisterPage > unregisters and reregisters a page if disabled toggled
+The current testing environment is not configured to support act(...)
+
+ ✓ src/CommandMenu/api/hooks/pagesHooks.test.tsx (4 tests) 159ms
+ ✓ src/Admonition/Admonition.test.tsx (10 tests) 152ms
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnViewportResize > effectively closes the sheet on viewport resize when shouldCloseOnViewportResize is true
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+stderr | src/MobileSheetNav/MobileSheetNav.test.tsx > MobileSheetNav > shouldCloseOnViewportResize > effectively does NOT close the sheet on viewport resize when shouldCloseOnViewportResize is false
+`DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://radix-ui.com/primitives/docs/components/dialog
+
+ ✓ src/MobileSheetNav/MobileSheetNav.test.tsx (8 tests) 228ms
+ ✓ src/Banners/AnnouncementBanner.test.tsx (4 tests) 222ms
+ ✓ src/Dialogs/ConfirmationModal.test.tsx (2 tests) 174ms
+ ✓ src/Table/TanStackTableHeadSort.test.tsx (3 tests) 309ms
+ ✓ src/Row/index.test.ts (4 tests) 1ms
+ ✓ src/MultipleCodeBlock/index.test.tsx (2 tests) 110ms
+ ✓ src/SelectionListState/SelectionListState.test.tsx (1 test) 13ms
+ ✓ src/multi-select/multi-select.test.tsx (11 tests) 473ms
+ ✓ src/form/KeyValueFieldArray/KeyValueFieldArray.test.tsx (6 tests) 599ms
+ ✓ src/CommandMenu/prepackaged/ThemeSwitcher.test.tsx (7 tests) 402ms
+   ✓ useThemeSwitcherCommands (7)
+     ✓ direct theme commands call setTheme and close the command menu 323ms
+ ✓ src/form/SingleValueFieldArray/SingleValueFieldArray.test.tsx (19 tests) 767ms
+ ✓ src/FilterBar/FilterBar.test.tsx (13 tests) 1120ms
+
+ Test Files  26 passed (26)
+      Tests  250 passed (250)
+   Start at  18:36:45
+   Duration  4.01s (import 44%, environment 22%, transform 13%, tests 10%, setup 10%)
+
+    Isolate  26 workers spawned · ~508ms startup each (spawn + environment, per file)
+             at least ~269ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /work/results/pr5/head/ui-patterns.json
+exit 0

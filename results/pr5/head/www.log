@@ -1,0 +1,60 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/www
+
+ ✓ |unit| app/(home)/_components/logos/PublicityLogos.test.ts (1 test) 2ms
+ ✓ |unit| lib/blog-images.test.ts (10 tests) 3ms
+ ✓ |unit| ../../packages/common/sentry.test.ts (16 tests) 2ms
+ ✓ |unit| ard-catalog.test.ts (5 tests) 4ms
+ ✓ |unit| md-alternates.test.ts (7 tests) 10ms
+ ✓ |unit| lib/changelog-entries-core.test.ts (8 tests) 5ms
+ ✓ |unit| middleware.test.ts (43 tests) 8ms
+ ✓ |unit| next.config.test.ts (5 tests) 82ms
+stderr | scripts/lib/__tests__/mdxToMarkdown.test.mjs > mdxBodyToMarkdown > flattens unknown inline JSX to text, preserving inner content
+  ⚠ Unknown JSX components stripped: Mystery
+
+ ✓ |unit| scripts/lib/__tests__/mdxToMarkdown.test.mjs (12 tests) 13ms
+stderr | lib/sentry-capture.test.tsx > app router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > app router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > sends the error to Sentry marked as a page crash
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+stderr | lib/sentry-capture.test.tsx > pages router page crashes > does not send the page crash without the user's permission
+The current testing environment is not configured to support act(...)
+
+ ✓ |sentry-browser| lib/sentry-capture.test.tsx (6 tests) 76ms
+ ✓ |unit| generate-sitemap.test.ts (32 tests) 1561ms
+   ✓ generate-sitemap against the repo content (1)
+     ✓ dates every blog, alternatives, and customers file without throwing 353ms
+
+ Test Files  11 passed (11)
+      Tests  145 passed (145)
+   Start at  18:36:43
+   Duration  1.68s (tests 50%, transform 34%, import 10%, environment 6%, worker 1%)
+
+JSON report written to /work/results/pr5/head/www.json
+exit 0

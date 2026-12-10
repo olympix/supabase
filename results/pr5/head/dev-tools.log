@@ -1,0 +1,99 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:7:34). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/packages/dev-tools
+
+stderr | DevToolbar.test.tsx > DevToolbar utils > safeJsonParse > logs warning for invalid JSON in local environment
+[DevToolbar] Failed to parse JSON for test context: SyntaxError: Unexpected token 'i', "invalid json" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at safeJsonParse (/work/supabase/packages/dev-tools/utils.ts:21:17)
+    at /work/supabase/packages/dev-tools/DevToolbar.test.tsx:500:22
+    at file:///work/supabase/node_modules/.pnpm/vitest@5.0.0_@opentelemetry+api@1.9.1_@types+node@22.13.14_@vitest+coverage-v8@5.0.0_@v_9b146b41d1f6bda9b1922ec95dbfc787/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ❯ DevToolbar.test.tsx (35 tests | 1 failed) 1344ms
+   ✓ DevToolbar (21)
+     ✓ when not in local development (2)
+       ✓ returns null and does not render anything 899ms
+       ✓ does not register window.devToolbar 9ms
+     ✓ when in local development but not enabled (2)
+       ✓ does not render trigger when toolbar is not enabled 14ms
+       ✓ registers window.devToolbar function 8ms
+     ✓ when in local development and enabled (3)
+       ✓ renders the trigger button when enabled via localStorage 44ms
+       ✓ opens the toolbar sheet when trigger is clicked 48ms
+       ✓ shows Events and Flags tabs in the toolbar 46ms
+     ✓ when in staging environment and enabled (3)
+       ✓ renders the toolbar trigger 13ms
+       ✓ shows server events notice in events tab 31ms
+       ✓ does not connect to SSE in staging 8ms
+     ✓ when devToolbarDefaultOn flag is enabled (3)
+       ✓ renders the trigger without calling window.devToolbar in local 12ms
+       ✓ renders the trigger without calling window.devToolbar in staging 11ms
+       ✓ does not render the trigger in production even when flag is on 6ms
+     ✓ enableToolbar (2)
+       ✓ enables toolbar and exposes isAvailable in local development 23ms
+       ✓ returns isAvailable false in production 1ms
+     ✓ dismissToolbar (2)
+       ✓ persists the opt-out so it survives a remount 25ms
+       ✓ takes precedence over the devToolbarDefaultOn flag 25ms
+     ✓ window.devToolbar function (1)
+       ✓ enables toolbar when called 12ms
+     ✓ cleanup (1)
+       ✓ removes window.devToolbar on unmount 6ms
+     ✓ EventCard keyboard accessibility (1)
+       ✓ toolbar renders correctly with empty events state 28ms
+     ✓ Flag override UI (1)
+       ✓ shows PostHog and ConfigCat sub-tabs in Flags tab 72ms
+   ❯ DevToolbar utils (14)
+     ✓ safeJsonParse (3)
+       ✓ logs warning for invalid JSON in local environment 2ms
+       ✓ returns fallback for undefined input 0ms
+       ✓ parses valid JSON correctly 0ms
+     ✓ parseOverrideValue (4)
+       ✓ preserves number type when original is number 0ms
+       ✓ returns original for invalid number strings 0ms
+       ✓ preserves boolean type 0ms
+       ✓ preserves string type 0ms
+     ✓ valuesAreEqual (3)
+       ✓ handles number/string comparison 0ms
+       ✓ handles boolean comparison strictly 0ms
+       ✓ handles null values 0ms
+     ❯ getEventCountBadge (4)
+       ✓ returns null for zero or negative counts 0ms
+       ✓ returns a compact circle for single-digit counts 0ms
+       ✓ returns a larger circle for double-digit counts 0ms
+       × returns a capped pill for large counts 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  DevToolbar.test.tsx > DevToolbar utils > getEventCountBadge > returns a capped pill for large counts
+AssertionError: expected { label: '99+', …(1) } to deeply equal { label: '99+', …(1) }
+
+- Expected
++ Received
+
+  {
+    "label": "99+",
+-   "sizeClass": "h-3.5 min-w-3.5 px-1",
++   "sizeClass": "h-4 min-w-4 px-1",
+  }
+
+ ❯ DevToolbar.test.tsx:618:39
+    616|       const { getEventCountBadge } = await import('./utils')
+    617|
+    618|       expect(getEventCountBadge(150)).toEqual({
+       |                                       ^
+    619|         label: '99+',
+    620|         sizeClass: 'h-3.5 min-w-3.5 px-1',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  18:36:49
+   Duration  1.67s (tests 83%, environment 11%, setup 3%, transform 2%, import 1%)
+
+JSON report written to /work/results/pr5/head/dev-tools.json
+exit 1

@@ -1,0 +1,3 @@
+$ tsx ./scripts/build-markdown.ts
+Generated 73 markdown files under public/markdown/docs/
+build:markdown exit 0

@@ -1,0 +1,20 @@
+
+ RUN  v5.0.0 /work/supabase/apps/ui-library
+
+ ✓ |node| lib/install-command.test.ts (5 tests) 2ms
+ ✓ |node| scripts/build-markdown-index.test.ts (3 tests) 2ms
+ ✓ |node| lib/library-catalog.test.ts (4 tests) 11ms
+ ✓ |node| middleware.test.ts (7 tests) 5ms
+ ✓ |node| lib/library-documents.test.ts (3 tests) 18ms
+ ✓ |node| lib/library-mdx-to-markdown.test.ts (7 tests) 11ms
+ ✓ |node| lib/registry-resolution.test.ts (8 tests) 13ms
+ ✓ |jsdom| tests/headless-app.test.tsx (7 tests) 57ms
+ ✓ |jsdom| tests/sign-up-redirect.test.tsx (20 tests) 72ms
+
+ Test Files  9 passed (9)
+      Tests  64 passed (64)
+   Start at  18:28:18
+   Duration  1.39s (import 53%, transform 26%, environment 14%, tests 6%, worker 1%)
+
+JSON report written to /work/results/pr4/base/ui-library.json
+exit 0

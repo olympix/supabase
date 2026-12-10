@@ -1,0 +1,23 @@
+Scope: 21 of 31 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+.                                        |    +3165 ++++++++++++++++++++++++++++
+Progress: resolved 3165, reused 2942, downloaded 0, added 0
+Progress: resolved 3165, reused 3129, downloaded 0, added 207
+Progress: resolved 3165, reused 3129, downloaded 0, added 433
+Progress: resolved 3165, reused 3129, downloaded 0, added 689
+Progress: resolved 3165, reused 3129, downloaded 0, added 938
+Progress: resolved 3165, reused 3129, downloaded 0, added 1232
+Progress: resolved 3165, reused 3129, downloaded 0, added 1445
+Progress: resolved 3165, reused 3129, downloaded 0, added 1491
+Progress: resolved 3165, reused 3129, downloaded 0, added 1782
+Progress: resolved 3165, reused 3129, downloaded 0, added 1859
+Progress: resolved 3165, reused 3129, downloaded 0, added 2134
+Progress: resolved 3165, reused 3129, downloaded 0, added 2302
+Progress: resolved 3165, reused 3129, downloaded 0, added 2553
+Progress: resolved 3165, reused 3129, downloaded 0, added 2968
+Progress: resolved 3165, reused 3129, downloaded 0, added 3161
+Progress: resolved 3165, reused 3129, downloaded 0, added 3165, done
+Done in 16.4s using pnpm v11.13.1
+install exit 0
