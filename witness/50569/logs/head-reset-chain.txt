@@ -1,0 +1,120 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password recovery-code link: /sign-in-recovery-code?returnTo=%2Fproject%2Fexample
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password router.push: "/project/example"
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password recovery-code link: /sign-in-recovery-code?returnTo=%2Fproject%2Fexample
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password router.push: "/project/example"
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password recovery-code link: /sign-in-recovery-code?returnTo=%2Fproject%2Fexample
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+forgot-password router.push: "/project/example"
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > sign-in (control): a recovery code lands on the destination and records one sign-in
+sign-in recovery-code link: /sign-in-recovery-code?returnTo=%2Fproject%2Fexample
+
+stdout | components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > sign-in (control): a recovery code lands on the destination and records one sign-in
+sign-in router.push: "/project/example"
+
+ × components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form 231ms (retry x2)
+   → expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   ObjectContaining {
+-     "pathname": "/reset-password",
+-   },
++   "/project/example",
+  ]
+
+
+Number of calls: 1
+
+   → expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   ObjectContaining {
+-     "pathname": "/reset-password",
+-   },
++   "/project/example",
+  ]
+
+
+Number of calls: 1
+
+   → expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   ObjectContaining {
+-     "pathname": "/reset-password",
+-   },
++   "/project/example",
+  ]
+
+
+Number of calls: 1
+
+ ✓ components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > sign-in (control): a recovery code lands on the destination and records one sign-in 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+ FAIL  components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+ FAIL  components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx > forgot-password: a recovery code ends on the new password form
+AssertionError: expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   ObjectContaining {
+-     "pathname": "/reset-password",
+-   },
++   "/project/example",
+  ]
+
+
+Number of calls: 1
+
+ ❯ components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx:91:16
+     89| test('forgot-password: a recovery code ends on the new password form',…
+     90|   await useRecoveryCode('/forgot-password-mfa?returnTo=%2Fproject%2Fex…
+     91|   expect(push).toHaveBeenCalledWith(expect.objectContaining({ pathname…
+       |                ^
+     92| })
+     93|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  16:49:47
+   Duration  2.27s (import 44%, transform 29%, tests 13%, environment 9%, setup 5%)
+
+JSON report written to /work/reports/head-reset-chain.json
+exit 1

@@ -42,6 +42,15 @@
       "fix": "held"
     },
     {
+      "invariant": "INV-01, end to end: Forgot password with a recovery code ends on the new password form.",
+      "head": "violated: the MFA form's link is /sign-in-recovery-code?returnTo=%2Fproject%2Fexample (no context), and Verify pushes \"/project/example\" (head-reset-chain)",
+      "fix": "held: the link carries context=forgot-password and Verify pushes {pathname: /reset-password, query: {returnTo: /project/example}} (fix-reset-chain)",
+      "control": "the sign-in chain lands on /project/example and records one sign-in at both head and fix"
+    },
+    {
+      "return_to_destinations": "lib/gotrue.test.ts and lib/sign-in-destinations.test.ts: 22/22 pass at base and at head, same cases. getReturnToPath itself is unchanged; the break is that the recovery-code path calls it in the forgot-password flow."
+    },
+    {
       "what_ci_saw": "At head the only tests under SignIn/ and Account/TOTPFactors/ are the two TOTPFactors modal suites (4/4 pass). #50569 added SignInRecoveryCodeForm with no test, so CI was green."
     },
     {
@@ -215,7 +224,7 @@
       "commit": "head",
       "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
       "suite": "witness",
-      "description": "Witness tests (tests/*.witness.test.tsx) copied into head.",
+      "description": "Witness tests tests/ForgotPasswordMfa.witness.test.tsx and tests/ForgotPasswordRecoveryCode.witness.test.tsx copied into head.",
       "log": "logs/head-witness.txt",
       "passed": 3,
       "failed": 1,
@@ -713,7 +722,7 @@
       "commit": "fix",
       "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
       "suite": "witness",
-      "description": "Witness tests (tests/*.witness.test.tsx) copied into fix.",
+      "description": "Witness tests tests/ForgotPasswordMfa.witness.test.tsx and tests/ForgotPasswordRecoveryCode.witness.test.tsx copied into fix.",
       "log": "logs/fix-witness.txt",
       "passed": 4,
       "failed": 0,
@@ -740,6 +749,342 @@
         {
           "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCode.witness.test.tsx",
           "name": "forgot-password: a recovery code is not recorded as a sign-in",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "witness_chain",
+      "description": "End-to-end chain for INV-01 (tests/ForgotPasswordRecoveryCodeReset.witness.test.tsx): MFA form link, then recovery-code form, then Verify. The log prints the link href and the router.push argument.",
+      "log": "logs/head-reset-chain.txt",
+      "passed": 1,
+      "failed": 1,
+      "total": 2,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx",
+          "name": "forgot-password: a recovery code ends on the new password form",
+          "status": "failed",
+          "failure": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{\u2026} ]"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx",
+          "name": "sign-in (control): a recovery code lands on the destination and records one sign-in",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "fix",
+      "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
+      "suite": "witness_chain",
+      "description": "End-to-end chain for INV-01 (tests/ForgotPasswordRecoveryCodeReset.witness.test.tsx) at fix.",
+      "log": "logs/fix-reset-chain.txt",
+      "passed": 2,
+      "failed": 0,
+      "total": 2,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx",
+          "name": "forgot-password: a recovery code ends on the new password form",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCodeReset.witness.test.tsx",
+          "name": "sign-in (control): a recovery code lands on the destination and records one sign-in",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "base",
+      "sha": "ced974e0730d91a189264c9a413997f534a0702c",
+      "suite": "return_to_destinations",
+      "description": "apps/studio/lib/gotrue.test.ts and lib/sign-in-destinations.test.ts, unmodified: what getReturnToPath guarantees.",
+      "log": "logs/base-gotrue.txt",
+      "passed": 22,
+      "failed": 0,
+      "total": 22,
+      "tests": [
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "defaults to /new when returnTo is missing",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites /org and /organizations to /new",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites org list paths while preserving query params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "preserves explicit destinations including invite paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "uses the first value when returnTo is an array",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "defaults to /new when returnTo is missing",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites /org and /organizations to /new",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites org list paths while preserving query params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "preserves invite returnTo paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "falls back to /new for invalid returnTo values",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "strips returnTo from the current location search params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "uses the first value when returnTo is an array",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rebuilds a nested returnTo path with the params that rode alongside it",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "accepts a multi-segment returnTo rather than falling back",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return the path if it is a valid internal path",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return fallback if given an external URL",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return fallback for potentially malicious paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should use custom fallback when provided",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should handle paths with query parameters correctly",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should handle nextjs dynamic path js",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/sign-in-destinations.test.ts",
+          "name": "resolves a registered destination from its id",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/sign-in-destinations.test.ts",
+          "name": "does not resolve a destination for unknown or missing ids",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "return_to_destinations",
+      "description": "apps/studio/lib/gotrue.test.ts and lib/sign-in-destinations.test.ts, unmodified.",
+      "log": "logs/head-gotrue.txt",
+      "passed": 22,
+      "failed": 0,
+      "total": 22,
+      "tests": [
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "defaults to /new when returnTo is missing",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites /org and /organizations to /new",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites org list paths while preserving query params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "preserves explicit destinations including invite paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "uses the first value when returnTo is an array",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "defaults to /new when returnTo is missing",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites /org and /organizations to /new",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rewrites org list paths while preserving query params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "preserves invite returnTo paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "falls back to /new for invalid returnTo values",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "strips returnTo from the current location search params",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "uses the first value when returnTo is an array",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "rebuilds a nested returnTo path with the params that rode alongside it",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "accepts a multi-segment returnTo rather than falling back",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return the path if it is a valid internal path",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return fallback if given an external URL",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should return fallback for potentially malicious paths",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should use custom fallback when provided",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should handle paths with query parameters correctly",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/gotrue.test.ts",
+          "name": "should handle nextjs dynamic path js",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/sign-in-destinations.test.ts",
+          "name": "resolves a registered destination from its id",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/lib/sign-in-destinations.test.ts",
+          "name": "does not resolve a destination for unknown or missing ids",
           "status": "passed",
           "failure": null
         }

@@ -1,0 +1,36 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+ ✓ lib/gotrue.test.ts > getSignUpReturnTo > defaults to /new when returnTo is missing 1ms
+ ✓ lib/gotrue.test.ts > getSignUpReturnTo > rewrites /org and /organizations to /new 0ms
+ ✓ lib/gotrue.test.ts > getSignUpReturnTo > rewrites org list paths while preserving query params 0ms
+ ✓ lib/gotrue.test.ts > getSignUpReturnTo > preserves explicit destinations including invite paths 0ms
+ ✓ lib/gotrue.test.ts > getSignUpReturnTo > uses the first value when returnTo is an array 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > defaults to /new when returnTo is missing 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > rewrites /org and /organizations to /new 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > rewrites org list paths while preserving query params 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > preserves invite returnTo paths 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > falls back to /new for invalid returnTo values 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > strips returnTo from the current location search params 0ms
+ ✓ lib/gotrue.test.ts > buildSignUpReturnPath > uses the first value when returnTo is an array 0ms
+ ✓ lib/gotrue.test.ts > getReturnToPath > rebuilds a nested returnTo path with the params that rode alongside it 0ms
+ ✓ lib/gotrue.test.ts > getReturnToPath > accepts a multi-segment returnTo rather than falling back 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should return the path if it is a valid internal path 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should return fallback if given an external URL 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should return fallback for potentially malicious paths 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should use custom fallback when provided 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should handle paths with query parameters correctly 0ms
+ ✓ lib/gotrue.test.ts > validateReturnTo > should handle nextjs dynamic path js 0ms
+ ✓ lib/sign-in-destinations.test.ts > sign-in destinations > resolves a registered destination from its id 1ms
+ ✓ lib/sign-in-destinations.test.ts > sign-in destinations > does not resolve a destination for unknown or missing ids 0ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  16:49:58
+   Duration  456ms (environment 48%, setup 28%, transform 18%, import 5%, tests 1%, worker 1%)
+
+JSON report written to /work/reports/base-gotrue.json
+exit 0
