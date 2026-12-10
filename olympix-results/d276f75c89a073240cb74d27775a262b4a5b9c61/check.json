@@ -1,0 +1,18 @@
+{
+  "conclusion": "failure",
+  "title": "Blocked: 2 invariants violated",
+  "summary": "Checked against 9,415 invariants: 10 reached by this change, 2 violated, 8 held. The other 9,405 are not reached.",
+  "report": "https://demo-invariants.olympix.security/#/pr/supabase-recovery-codes",
+  "violations": [
+    {
+      "id": "INV-01",
+      "name": "Invariant INV-01 violated: Forgot password ends on the new password form",
+      "result": "At head, a recovery code in Forgot password signs the user in and goes to the original destination. `/reset-password` never opens."
+    },
+    {
+      "id": "INV-02",
+      "name": "Invariant INV-02 violated: Forgot password is never recorded as a sign in",
+      "result": "At head, a recovery code in Forgot password records `sign_in` and posts the login audit event (`/platform/profile/audit-login`)."
+    }
+  ]
+}
