@@ -128,7 +128,7 @@ Number of calls: 1
 ```text
 $ dafny verify recovery_flow.dfy
 
-Dafny program verifier finished with 6 verified, 0 errors
+Dafny program verifier finished with 5 verified, 0 errors
 ```
 ```text
 $ dafny verify --extract-counterexample inv_attempts.dfy
@@ -171,7 +171,7 @@ Dafny program verifier finished with 0 verified, 2 errors
 ```text
 $ dafny verify recovery_flow.dfy
 
-Dafny program verifier finished with 6 verified, 0 errors
+Dafny program verifier finished with 5 verified, 0 errors
 ```
 ```text
 $ dafny verify --extract-counterexample inv_attempts.dfy
