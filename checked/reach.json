@@ -4,9 +4,9 @@
   "base": "6957daa3b700482262b8e249ad7dc8b7aafbeb16",
   "mined": 10716,
   "mined_reached": 1055,
-  "mined_held_reached": 772,
+  "mined_held_reached": 791,
   "mined_violated": 0,
-  "mined_review": 283,
+  "mined_review": 264,
   "mined_failing_before": 0,
   "not_reached": 9661,
   "reached_ids": [
@@ -1069,23 +1069,51 @@
   "id_map": {},
   "decided_by": {
    "not reached|Held|Impact analysis": 9661,
-   "reached|Needs review|Not run yet": 19,
+   "reached|Held|Test run": 19,
    "reached|Held|Differential run": 772,
    "reached|Needs review|Not run: needs a running stack": 264
   },
   "new_ids": 2876,
+  "runs": {
+   "branch": "olympix-witness/upgrade-runs",
+   "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+   "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr3",
+   "environment": {
+    "node": "v24.18.0",
+    "pnpm": "11.13.1",
+    "vitest": "5.0.0",
+    "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+    "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+   },
+   "projects": {
+    "www": {
+     "base": {
+      "numTotalTests": 239,
+      "numPassedTests": 239,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 239,
+      "numPassedTests": 239,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    }
+   },
+   "tests_base": 239,
+   "tests_head": 239
+  },
   "affected_modules": 492,
   "modules_total": 8768,
   "files_changed": 9,
-  "run_notes": [
-   "no runs yet"
-  ],
+  "run_notes": [],
   "reach": {
    "total": 10732,
    "reached": 1071,
    "violated": 1,
-   "held": 787,
-   "review": 283,
+   "held": 806,
+   "review": 264,
    "failing_before": 0,
    "not_reached": 9661,
    "mined": 10716,
@@ -1096,7 +1124,37 @@
    "files_changed": 9,
    "rule": "An invariant is reached when the code it rests on is changed by the PR or imports changed code, directly or through other modules. For an upgrade, changed code is every package whose resolved code changes in the lockfile.",
    "file": "reach/reach_upgrade3.json",
-   "checked": "checked/supabase-router-state.json"
+   "checked": "checked/supabase-router-state.json",
+   "runs": {
+    "branch": "olympix-witness/upgrade-runs",
+    "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+    "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr3",
+    "environment": {
+     "node": "v24.18.0",
+     "pnpm": "11.13.1",
+     "vitest": "5.0.0",
+     "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+     "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+    },
+    "projects": {
+     "www": {
+      "base": {
+       "numTotalTests": 239,
+       "numPassedTests": 239,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 239,
+       "numPassedTests": 239,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     }
+    },
+    "tests_base": 239,
+    "tests_head": 239
+   }
   }
  },
  "supabase-sitemap": {
@@ -1104,10 +1162,10 @@
   "base": "d4b9d1240c39ad3918e1d80366b3f49b10c49b93",
   "mined": 9881,
   "mined_reached": 4007,
-  "mined_held_reached": 900,
+  "mined_held_reached": 3719,
   "mined_violated": 0,
-  "mined_review": 3107,
-  "mined_failing_before": 0,
+  "mined_review": 276,
+  "mined_failing_before": 12,
   "not_reached": 5874,
   "reached_ids": [
    "M-00005",
@@ -5121,24 +5179,137 @@
   "id_map": {},
   "decided_by": {
    "not reached|Held|Impact analysis": 5874,
-   "reached|Needs review|Not run yet": 2831,
+   "reached|Held|Test run": 2819,
+   "reached|Failing before|Test run": 12,
    "reached|Held|Static check": 900,
    "reached|Needs review|Not run: needs a running stack": 276
   },
   "new_ids": 366,
+  "runs": {
+   "branch": "olympix-witness/upgrade-runs",
+   "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+   "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr4",
+   "environment": {
+    "node": "v24.18.0",
+    "pnpm": "11.13.1",
+    "vitest": "5.0.0",
+    "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+    "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+   },
+   "projects": {
+    "www": {
+     "base": {
+      "numTotalTests": 248,
+      "numPassedTests": 248,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 248,
+      "numPassedTests": 248,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "docs": {
+     "base": {
+      "numTotalTests": 280,
+      "numPassedTests": 267,
+      "numFailedTests": 11,
+      "numPendingTests": 2
+     },
+     "head": {
+      "numTotalTests": 280,
+      "numPassedTests": 267,
+      "numFailedTests": 11,
+      "numPendingTests": 2
+     }
+    },
+    "dev-tools": {
+     "base": {
+      "numTotalTests": 35,
+      "numPassedTests": 34,
+      "numFailedTests": 1,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 35,
+      "numPassedTests": 34,
+      "numFailedTests": 1,
+      "numPendingTests": 0
+     }
+    },
+    "studio": {
+     "base": {
+      "numTotalTests": 9151,
+      "numPassedTests": 9151,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 9151,
+      "numPassedTests": 9151,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "kb": {
+     "base": {
+      "numTotalTests": 79,
+      "numPassedTests": 79,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 79,
+      "numPassedTests": 79,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "ui-patterns": {
+     "base": {
+      "numTotalTests": 317,
+      "numPassedTests": 317,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 317,
+      "numPassedTests": 317,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "ui-library": {
+     "base": {
+      "numTotalTests": 64,
+      "numPassedTests": 64,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 64,
+      "numPassedTests": 64,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    }
+   },
+   "tests_base": 10174,
+   "tests_head": 10174
+  },
   "affected_modules": 2829,
   "modules_total": 8912,
   "files_changed": 2,
-  "run_notes": [
-   "no runs yet"
-  ],
+  "run_notes": [],
   "reach": {
    "total": 9889,
    "reached": 4015,
    "violated": 2,
-   "held": 906,
-   "review": 3107,
-   "failing_before": 0,
+   "held": 3725,
+   "review": 288,
+   "failing_before": 12,
    "not_reached": 5874,
    "mined": 9881,
    "inferred": 8,
@@ -5148,7 +5319,121 @@
    "files_changed": 2,
    "rule": "An invariant is reached when the code it rests on is changed by the PR or imports changed code, directly or through other modules. For an upgrade, changed code is every package whose resolved code changes in the lockfile.",
    "file": "reach/reach_upgrade4.json",
-   "checked": "checked/supabase-sitemap.json"
+   "checked": "checked/supabase-sitemap.json",
+   "runs": {
+    "branch": "olympix-witness/upgrade-runs",
+    "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+    "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr4",
+    "environment": {
+     "node": "v24.18.0",
+     "pnpm": "11.13.1",
+     "vitest": "5.0.0",
+     "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+     "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+    },
+    "projects": {
+     "www": {
+      "base": {
+       "numTotalTests": 248,
+       "numPassedTests": 248,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 248,
+       "numPassedTests": 248,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "docs": {
+      "base": {
+       "numTotalTests": 280,
+       "numPassedTests": 267,
+       "numFailedTests": 11,
+       "numPendingTests": 2
+      },
+      "head": {
+       "numTotalTests": 280,
+       "numPassedTests": 267,
+       "numFailedTests": 11,
+       "numPendingTests": 2
+      }
+     },
+     "dev-tools": {
+      "base": {
+       "numTotalTests": 35,
+       "numPassedTests": 34,
+       "numFailedTests": 1,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 35,
+       "numPassedTests": 34,
+       "numFailedTests": 1,
+       "numPendingTests": 0
+      }
+     },
+     "studio": {
+      "base": {
+       "numTotalTests": 9151,
+       "numPassedTests": 9151,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 9151,
+       "numPassedTests": 9151,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "kb": {
+      "base": {
+       "numTotalTests": 79,
+       "numPassedTests": 79,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 79,
+       "numPassedTests": 79,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "ui-patterns": {
+      "base": {
+       "numTotalTests": 317,
+       "numPassedTests": 317,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 317,
+       "numPassedTests": 317,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "ui-library": {
+      "base": {
+       "numTotalTests": 64,
+       "numPassedTests": 64,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 64,
+       "numPassedTests": 64,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     }
+    },
+    "tests_base": 10174,
+    "tests_head": 10174
+   }
   }
  },
  "supabase-control": {
@@ -5156,10 +5441,10 @@
   "base": "c9e035910df8eb0e26a6368b59c0833b58475426",
   "mined": 8954,
   "mined_reached": 3615,
-  "mined_held_reached": 775,
+  "mined_held_reached": 3343,
   "mined_violated": 0,
-  "mined_review": 2840,
-  "mined_failing_before": 0,
+  "mined_review": 260,
+  "mined_failing_before": 12,
   "not_reached": 5339,
   "reached_ids": [
    "M-00010",
@@ -8781,24 +9066,124 @@
   "id_map": {},
   "decided_by": {
    "not reached|Held|Impact analysis": 5339,
-   "reached|Needs review|Not run yet": 2584,
+   "reached|Held|Test run": 2568,
+   "reached|Failing before|Test run": 12,
    "reached|Held|Static check": 775,
+   "reached|Needs review|Not run: outside the project's test config": 4,
    "reached|Needs review|Not run: needs a running stack": 256
   },
   "new_ids": 2772,
+  "runs": {
+   "branch": "olympix-witness/upgrade-runs",
+   "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+   "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr5",
+   "environment": {
+    "node": "v24.18.0",
+    "pnpm": "11.13.1",
+    "vitest": "5.0.0",
+    "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+    "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+   },
+   "projects": {
+    "www": {
+     "base": {
+      "numTotalTests": 145,
+      "numPassedTests": 145,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 145,
+      "numPassedTests": 145,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "docs": {
+     "base": {
+      "numTotalTests": 212,
+      "numPassedTests": 199,
+      "numFailedTests": 11,
+      "numPendingTests": 2
+     },
+     "head": {
+      "numTotalTests": 212,
+      "numPassedTests": 199,
+      "numFailedTests": 11,
+      "numPendingTests": 2
+     }
+    },
+    "dev-tools": {
+     "base": {
+      "numTotalTests": 35,
+      "numPassedTests": 34,
+      "numFailedTests": 1,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 35,
+      "numPassedTests": 34,
+      "numFailedTests": 1,
+      "numPendingTests": 0
+     }
+    },
+    "studio": {
+     "base": {
+      "numTotalTests": 6666,
+      "numPassedTests": 6666,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 6666,
+      "numPassedTests": 6666,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "ui-patterns": {
+     "base": {
+      "numTotalTests": 250,
+      "numPassedTests": 250,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 250,
+      "numPassedTests": 250,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    },
+    "ui-library": {
+     "base": {
+      "numTotalTests": 27,
+      "numPassedTests": 27,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     },
+     "head": {
+      "numTotalTests": 27,
+      "numPassedTests": 27,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+     }
+    }
+   },
+   "tests_base": 7335,
+   "tests_head": 7335
+  },
   "affected_modules": 2711,
   "modules_total": 8126,
   "files_changed": 4,
-  "run_notes": [
-   "no runs yet"
-  ],
+  "run_notes": [],
   "reach": {
    "total": 8970,
    "reached": 3631,
    "violated": 0,
-   "held": 791,
-   "review": 2840,
-   "failing_before": 0,
+   "held": 3359,
+   "review": 272,
+   "failing_before": 12,
    "not_reached": 5339,
    "mined": 8954,
    "inferred": 16,
@@ -8808,7 +9193,107 @@
    "files_changed": 4,
    "rule": "An invariant is reached when the code it rests on is changed by the PR or imports changed code, directly or through other modules. For an upgrade, changed code is every package whose resolved code changes in the lockfile.",
    "file": "reach/reach_upgrade5.json",
-   "checked": "checked/supabase-control.json"
+   "checked": "checked/supabase-control.json",
+   "runs": {
+    "branch": "olympix-witness/upgrade-runs",
+    "sha": "7a6120aba9832bb9a0681687ecff5ef7237c62f6",
+    "url": "https://github.com/olympix/supabase/tree/7a6120aba9832bb9a0681687ecff5ef7237c62f6/results/pr5",
+    "environment": {
+     "node": "v24.18.0",
+     "pnpm": "11.13.1",
+     "vitest": "5.0.0",
+     "install": "pnpm install --frozen-lockfile --ignore-scripts --filter '<project>...' per project, cleared environment, full checkout of the commit",
+     "runs": "vitest --run --reporter=default --reporter=json; docs adds --exclude \"**/*.smoke.test.ts\"; ui-library runs build:markdown first (it passed); no supabase stack, so tests that call the local API fail at base and head alike"
+    },
+    "projects": {
+     "www": {
+      "base": {
+       "numTotalTests": 145,
+       "numPassedTests": 145,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 145,
+       "numPassedTests": 145,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "docs": {
+      "base": {
+       "numTotalTests": 212,
+       "numPassedTests": 199,
+       "numFailedTests": 11,
+       "numPendingTests": 2
+      },
+      "head": {
+       "numTotalTests": 212,
+       "numPassedTests": 199,
+       "numFailedTests": 11,
+       "numPendingTests": 2
+      }
+     },
+     "dev-tools": {
+      "base": {
+       "numTotalTests": 35,
+       "numPassedTests": 34,
+       "numFailedTests": 1,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 35,
+       "numPassedTests": 34,
+       "numFailedTests": 1,
+       "numPendingTests": 0
+      }
+     },
+     "studio": {
+      "base": {
+       "numTotalTests": 6666,
+       "numPassedTests": 6666,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 6666,
+       "numPassedTests": 6666,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "ui-patterns": {
+      "base": {
+       "numTotalTests": 250,
+       "numPassedTests": 250,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 250,
+       "numPassedTests": 250,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     },
+     "ui-library": {
+      "base": {
+       "numTotalTests": 27,
+       "numPassedTests": 27,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      },
+      "head": {
+       "numTotalTests": 27,
+       "numPassedTests": 27,
+       "numFailedTests": 0,
+       "numPendingTests": 0
+      }
+     }
+    },
+    "tests_base": 7335,
+    "tests_head": 7335
+   }
   }
  },
  "supabase-recovery-codes": {
@@ -8856,7 +9341,8 @@
    "files_changed": 9,
    "rule": "An invariant is reached when the code it rests on is changed by the PR or imports changed code, directly or through other modules.",
    "file": "reach/reach.json",
-   "checked": "checked/supabase-recovery-codes.json"
+   "checked": "checked/supabase-recovery-codes.json",
+   "runs": null
   }
  }
 }

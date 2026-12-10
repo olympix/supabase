@@ -1,4 +1,4 @@
-# Checked sets for the open PRs (preliminary)
+# Checked sets for the open PRs (final)
 
 checked/<pr-id>.json: every invariant mined at the PR's base, in catalog.json's format plus three columns:
 - reach: "reached" or "not reached"
@@ -15,4 +15,8 @@ checked/reach.json, per PR id:
 
 reach/: evidence for the reach (reach_upgrade<n>.json lists every reached invariant with its import path, the changed packages per workspace project, and the rule). reach/reach.json is #6's existing file.
 
-Unit tests reached by #3, #4 and #5 show "Needs review / Not run yet" until the runs on olympix-witness/upgrade-runs come in. The final version replaces these files.
+Unit tests reached by #3, #4 and #5 are decided by the runs on olympix-witness/upgrade-runs (7a6120ab): Held when the test passes at base and head, Failing before when it fails at both (12 on #4 and #5: docs tests that need the local Supabase API, one dev-tools test). Permission checks are Held when the permission hook's own tests pass at base and head (their call sites are unchanged). Four ui-library tests on #5 sit outside that project's vitest include, so they are Needs review, not run. End to end tests stay Needs review: they need a running stack.
+
+reach.runs (on #3, #4, #5): branch, sha, url of the run results, environment, passed and total per project at base and head. Link it from the Scope panel.
+
+catalog.json: main's catalog again, with three form rule texts fixed (M-01241, M-01586, M-01587 were cut at an apostrophe or inner quote). Ids unchanged. Replace demo/dashboard/catalog.json with it.
