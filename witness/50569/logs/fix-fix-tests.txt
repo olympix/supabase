@@ -1,0 +1,22 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+ ✓ |jsdom| components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes 81ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInMfaForm.test.tsx > sign-in preserves the destination when offering recovery codes 31ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > verification returns to the selected authenticator without removing it 88ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out 28ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination 32ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error 35ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router 3ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid 32ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  16:45:12
+   Duration  3.13s (import 50%, transform 26%, environment 12%, setup 6%, tests 6%)
+
+JSON report written to /work/reports/fix-fix-tests.json
+exit 0

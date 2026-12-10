@@ -1,0 +1,749 @@
+{
+  "change": "supabase/supabase#50569",
+  "title": "Recovery codes: allow users to use recovery codes to access their account",
+  "commits": {
+    "base": {
+      "sha": "ced974e0730d91a189264c9a413997f534a0702c",
+      "note": "parent of the PR commit"
+    },
+    "head": {
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "note": "#50569 as merged; 9 files, only parent is base"
+    },
+    "fix": {
+      "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
+      "note": "#53305, fix(studio): preserve password reset after recovery-code verification"
+    }
+  },
+  "environment": {
+    "runner": "vitest 5.0.0 (apps/studio/vitest.config.ts, jsdom); Studio retries a failing test twice",
+    "node": "v24.18.0",
+    "pnpm": "11.13.1",
+    "install": "pnpm install --filter 'studio...' --frozen-lockfile --ignore-scripts, run with a cleared environment"
+  },
+  "not_run": [
+    {
+      "commit": "base",
+      "suite": "fix_regression_tests",
+      "reason": "Does not apply at base: SignInMfaForm has no 'Authenticate using a recovery code' link and SignInRecoveryCodeForm does not exist; both arrive in #50569."
+    }
+  ],
+  "findings": [
+    {
+      "invariant": "In Forgot password, every successful second factor opens the new-password form (/reset-password) before the original destination.",
+      "base": "held: the authenticator path pushes /reset-password (base-witness, 3/3 pass)",
+      "head": "violated on the new recovery-code path: the link drops the forgot-password context (SignInMfaForm.test 'forgot-password preserves the destination...': expected null to be 'forgot-password'), and verification pushes the original destination instead of /reset-password (SignInRecoveryCodeForm.test 'password recovery continues to password reset...': received '/project/example?context=forgot-password')",
+      "fix": "held: both tests pass"
+    },
+    {
+      "invariant": "Password recovery is never recorded as a sign-in (no sign_in event, no audit-login).",
+      "base": "held: the authenticator path in forgot-password does not call addLoginEvent (base-witness)",
+      "head": "violated on the recovery-code path: addLoginEvent is called once (head-witness 'forgot-password: a recovery code is not recorded as a sign-in'); the log also shows POST /api/platform/profile/audit-login during the fix's password-recovery test",
+      "fix": "held"
+    },
+    {
+      "what_ci_saw": "At head the only tests under SignIn/ and Account/TOTPFactors/ are the two TOTPFactors modal suites (4/4 pass). #50569 added SignInRecoveryCodeForm with no test, so CI was green."
+    },
+    {
+      "unrelated_head_failures": "Four other cases in the fix's SignInRecoveryCodeForm.test.tsx fail at head because they test behaviour added later by #52747 and others (action verification, inline invalid-code error, sign-out prerender, service-failure admonition). They are not part of this break."
+    }
+  ],
+  "runs": [
+    {
+      "commit": "base",
+      "sha": "ced974e0730d91a189264c9a413997f534a0702c",
+      "suite": "witness",
+      "description": "Witness tests for the forgot-password authenticator path (tests/ForgotPasswordMfa.witness.test.tsx).",
+      "log": "logs/base-witness.txt",
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code opens the password reset form",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code is not recorded as a sign-in",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "sign-in (control): an authenticator code goes to the destination and records a sign-in",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "base",
+      "sha": "ced974e0730d91a189264c9a413997f534a0702c",
+      "suite": "existing",
+      "description": "Every test file at base under SignIn/ and Account/TOTPFactors/, unmodified.",
+      "log": "logs/base-existing.txt",
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "generate the recovery codes and allow users to copy them",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "regenerate the recovery codes after confirmation and allow users to copy them",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "existing",
+      "description": "Every test file at head under SignIn/ and Account/TOTPFactors/, unmodified: what CI saw on the PR.",
+      "log": "logs/head-existing.txt",
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "generate the recovery codes and allow users to copy them",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "regenerate the recovery codes after confirmation and allow users to copy them",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "fix_regression_tests",
+      "description": "The fix's two test files (SignInMfaForm.test.tsx, SignInRecoveryCodeForm.test.tsx as of the fix commit) copied into head.",
+      "log": "logs/head-fix-tests.txt",
+      "passed": 2,
+      "failed": 6,
+      "total": 8,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "forgot-password preserves the destination when offering recovery codes",
+          "status": "failed",
+          "failure": "AssertionError: expected null to be 'forgot-password' // Object.is equality"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "sign-in preserves the destination when offering recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "verification returns to the selected authenticator without removing it",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "cancelling action verification returns to Security without signing out",
+          "status": "failed",
+          "failure": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ '/account/security' ]"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "password recovery continues to password reset and preserves the original destination",
+          "status": "failed",
+          "failure": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ { \u2026(2) } ]"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "an invalid recovery code stays on the form with an inline error",
+          "status": "failed",
+          "failure": "Error: Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible."
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "prerenders sign-out navigation without a TanStack router",
+          "status": "failed",
+          "failure": "AssertionError: expected '<div class=\"space-y-2\"><div class=\"sh\u2026' to contain 'Sign out and clear cookies'"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "service failures remain in an admonition rather than marking the code invalid",
+          "status": "failed",
+          "failure": "Error: Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible."
+        }
+      ]
+    },
+    {
+      "commit": "head",
+      "sha": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+      "suite": "witness",
+      "description": "Witness tests (tests/*.witness.test.tsx) copied into head.",
+      "log": "logs/head-witness.txt",
+      "passed": 3,
+      "failed": 1,
+      "total": 4,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code opens the password reset form",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code is not recorded as a sign-in",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "sign-in (control): an authenticator code goes to the destination and records a sign-in",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCode.witness.test.tsx",
+          "name": "forgot-password: a recovery code is not recorded as a sign-in",
+          "status": "failed",
+          "failure": "AssertionError: expected \"vi.fn()\" to not be called at all, but actually been called 1 times"
+        }
+      ]
+    },
+    {
+      "commit": "fix",
+      "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
+      "suite": "fix_regression_tests",
+      "description": "The fix's two test files, as committed.",
+      "log": "logs/fix-fix-tests.txt",
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "forgot-password preserves the destination when offering recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "sign-in preserves the destination when offering recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "verification returns to the selected authenticator without removing it",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "cancelling action verification returns to Security without signing out",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "password recovery continues to password reset and preserves the original destination",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "an invalid recovery code stays on the form with an inline error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "prerenders sign-out navigation without a TanStack router",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "service failures remain in an admonition rather than marking the code invalid",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "fix",
+      "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
+      "suite": "existing",
+      "description": "Every test file at fix under SignIn/ and Account/TOTPFactors/, unmodified.",
+      "log": "logs/fix-existing.txt",
+      "passed": 65,
+      "failed": 0,
+      "total": 65,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns the trimmed friendly name",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns undefined for null factor",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns undefined for undefined factor",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns undefined for missing name",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns undefined for empty name",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns undefined for whitespace-only name",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "returns the friendly name when present",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfa.utils.test.ts",
+          "name": "falls back to a generic label when the name is blank",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RecoveryCodesModal.utils.test.ts",
+          "name": "transforms a backend code to a human readable format",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RecoveryCodesModal.utils.test.ts",
+          "name": "returns the code unchanged if it does not match the expected format",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "forgot-password preserves the destination when offering recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.test.tsx",
+          "name": "sign-in preserves the destination when offering recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "verification returns to the selected authenticator without removing it",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "cancelling action verification returns to Security without signing out",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "password recovery continues to password reset and preserves the original destination",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "an invalid recovery code stays on the form with an inline error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "prerenders sign-out navigation without a TanStack router",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx",
+          "name": "service failures remain in an admonition rather than marking the code invalid",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "canceling an unverified factor does not complete the task",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "completes only after successful authenticator verification",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "factor-first flow completes codes only after their save acknowledgement",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "cannot cancel a verified factor while cached code status refreshes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "completes backup setup without generating a second set of recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "Not now finishes without starting another enrollment",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "does not offer another backup with two verified authenticators",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx",
+          "name": "cancellation does not generate codes or complete enrollment",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "Requests users confirmation before deleting an MFA when it's not the last",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "Requests users confirmation before deleting an MFA when it's the last one but no recovery codes are available",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "Allows users to cancel the deletion",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "recovery-code fallback is a usable link without a router provider",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "AAL1 prompts for a code from the single authenticator before removal",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "two authenticators use a dropdown without repeating the app in the code description",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "verification comes before explicit confirmation and removal deletes codes first",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "failed verification shows an error and does not delete anything",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "an assurance lookup failure does not delete anything",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "a verification response that leaves AAL1 never enables removal",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "cancelling verification never opens removal confirmation or deletes anything",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "a failed authenticator lookup can be retried before verification",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "keeps the dialog open if recovery code removal fails",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx",
+          "name": "retries factor removal without removing recovery codes a second time",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "shows shimmer content while codes are being generated",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "lets users copy and download generated recovery codes and tracks both actions",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "canceling confirmation does not replace recovery codes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "regenerate the recovery codes after confirmation and allow users to copy them",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx",
+          "name": "allow users to retry in case of error",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "keeps removal unavailable after a failed status read and enables it after Retry succeeds",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "keeps the session check on the removal button without showing an interstitial",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "a recovery-code return opens confirmation for the selected verified authenticator",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "resumes a removal target supplied after first render and keeps Cancel closed",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "keeps removal unavailable while recovery-code status is loading",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx",
+          "name": "disables an open confirmation during a background status refresh and after failure",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows MFA off when only unverified authenticators exist",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows missing codes with a generation action rather than backup-authenticator advice",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "keeps generated recovery codes visible until they are saved, even after status refreshes",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows a low code count of 1 with a regeneration action",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows a low code count of 3 with a regeneration action",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows exhausted codes with regeneration and no standalone removal",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows healthy recovery codes without backup advice when two authenticators are verified",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "shows a backup warning with one authenticator action",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "keeps recovery codes available when a verified phone factor is the only MFA method",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "does not treat an authenticator as the last MFA method when a verified phone factor remains",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "disables removal while cached recovery-code status is being refreshed",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "does not infer missing codes or allow removal when the status check fails",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx",
+          "name": "hides recovery-code settings when MFA methods fail to load",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "commit": "fix",
+      "sha": "6fcdcdca9acbac1882c1fa205495d04fa7194435",
+      "suite": "witness",
+      "description": "Witness tests (tests/*.witness.test.tsx) copied into fix.",
+      "log": "logs/fix-witness.txt",
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "tests": [
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code opens the password reset form",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "forgot-password: an authenticator code is not recorded as a sign-in",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx",
+          "name": "sign-in (control): an authenticator code goes to the destination and records a sign-in",
+          "status": "passed",
+          "failure": null
+        },
+        {
+          "file": "apps/studio/components/interfaces/SignIn/ForgotPasswordRecoveryCode.witness.test.tsx",
+          "name": "forgot-password: a recovery code is not recorded as a sign-in",
+          "status": "passed",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

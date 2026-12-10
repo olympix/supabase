@@ -1,0 +1,17 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+ ✓ components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code opens the password reset form 32ms
+ ✓ components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code is not recorded as a sign-in 12ms
+ ✓ components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > sign-in (control): an authenticator code goes to the destination and records a sign-in 10ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:46:29
+   Duration  1.95s (import 48%, transform 34%, environment 10%, setup 5%, tests 3%)
+
+JSON report written to /work/reports/base-witness.json
+exit 0

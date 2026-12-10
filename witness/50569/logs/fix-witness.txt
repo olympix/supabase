@@ -1,0 +1,66 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code opens the password reset form
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code opens the password reset form
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code is not recorded as a sign-in
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code is not recorded as a sign-in
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > sign-in (control): an authenticator code goes to the destination and records a sign-in
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > sign-in (control): an authenticator code goes to the destination and records a sign-in
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET /undefined/factors/recovery-codes
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ |jsdom| components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code opens the password reset form 41ms
+ ✓ |jsdom| components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > forgot-password: an authenticator code is not recorded as a sign-in 14ms
+ ✓ |jsdom| components/interfaces/SignIn/ForgotPasswordMfa.witness.test.tsx > sign-in (control): an authenticator code goes to the destination and records a sign-in 11ms
+ ✓ |jsdom| components/interfaces/SignIn/ForgotPasswordRecoveryCode.witness.test.tsx > forgot-password: a recovery code is not recorded as a sign-in 94ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  16:46:18
+   Duration  2.53s (import 51%, transform 32%, environment 9%, setup 5%, tests 3%)
+
+JSON report written to /work/reports/fix-witness.json
+exit 0

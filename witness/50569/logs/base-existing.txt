@@ -1,0 +1,27 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > regenerate the recovery codes after confirmation and allow users to copy them
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx > GenerateRecoveryCodesModal > generate the recovery codes and allow users to copy them 172ms
+ ✓ components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx > GenerateRecoveryCodesModal > allow users to retry in case of error 93ms
+ ✓ components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > regenerate the recovery codes after confirmation and allow users to copy them 241ms
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error 215ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  16:46:31
+   Duration  2.29s (import 43%, transform 25%, tests 17%, environment 9%, setup 5%)
+
+JSON report written to /work/reports/base-existing.json
+exit 0

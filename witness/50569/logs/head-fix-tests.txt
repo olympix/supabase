@@ -1,0 +1,3056 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > verification returns to the selected authenticator without removing it
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST /api/platform/profile/audit-login
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+Failed to clear AI state from IndexedDB: ReferenceError: indexedDB is not defined
+    at openDB (file:///work/supabase/node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js:168:21)
+    at openAiDb (/work/supabase/apps/studio/state/ai-assistant-state.tsx:137:10)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:169:22)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:707:13)
+    at /work/supabase/apps/studio/lib/auth.tsx:52:11
+    at onClickLogout (/work/supabase/apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.tsx:82:5)
+
+ × components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes 136ms (retry x2)
+   → expected null to be 'forgot-password' // Object.is equality
+   → expected null to be 'forgot-password' // Object.is equality
+   → expected null to be 'forgot-password' // Object.is equality
+ ✓ components/interfaces/SignIn/SignInMfaForm.test.tsx > sign-in preserves the destination when offering recovery codes 22ms
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+Failed to clear AI state from IndexedDB: ReferenceError: indexedDB is not defined
+    at openDB (file:///work/supabase/node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js:168:21)
+    at openAiDb (/work/supabase/apps/studio/state/ai-assistant-state.tsx:137:10)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:169:22)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:707:13)
+    at /work/supabase/apps/studio/lib/auth.tsx:52:11
+    at onClickLogout (/work/supabase/apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.tsx:82:5)
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+Failed to clear AI state from IndexedDB: ReferenceError: indexedDB is not defined
+    at openDB (file:///work/supabase/node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js:168:21)
+    at openAiDb (/work/supabase/apps/studio/state/ai-assistant-state.tsx:137:10)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:169:22)
+    at clearStorage (/work/supabase/apps/studio/state/ai-assistant-state.tsx:707:13)
+    at /work/supabase/apps/studio/lib/auth.tsx:52:11
+    at onClickLogout (/work/supabase/apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.tsx:82:5)
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST /api/platform/profile/audit-login
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > verification returns to the selected authenticator without removing it 101ms
+ × components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out 88ms (retry x2)
+   → expected "vi.fn()" to be called with arguments: [ '/account/security' ]
+
+Number of calls: 0
+
+   → expected "vi.fn()" to be called with arguments: [ '/account/security' ]
+
+Number of calls: 0
+
+   → expected "vi.fn()" to be called with arguments: [ '/account/security' ]
+
+Number of calls: 0
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST /api/platform/profile/audit-login
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST /api/platform/profile/audit-login
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ × components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination 3098ms (retry x2)
+   → expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_8_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_8_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_8_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+   → expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_a_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_a_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_a_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+   → expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_c_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_c_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_c_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+ × components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error 3093ms (retry x2)
+   → Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_e_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_e_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_e_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_e_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_e_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_e_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+   → Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_g_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_g_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_g_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_g_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_g_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_g_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+   → Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_i_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_i_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_i_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_i_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_i_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_i_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+ × components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router 11ms (retry x2)
+   → expected '<div class="space-y-2"><div class="sh…' to contain 'Sign out and clear cookies'
+   → expected '<div class="space-y-2"><div class="sh…' to contain 'Sign out and clear cookies'
+   → expected '<div class="space-y-2"><div class="sh…' to contain 'Sign out and clear cookies'
+ × components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid 3089ms (retry x2)
+   → Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_k_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_k_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_k_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_k_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_k_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_k_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+   → Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_m_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_m_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_m_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_m_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_m_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_m_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+   → Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_o_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_o_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_o_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_o_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_o_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_o_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes
+ FAIL  components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes
+ FAIL  components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes
+AssertionError: expected null to be 'forgot-password' // Object.is equality
+
+- Expected:
+"forgot-password"
+
++ Received:
+null
+
+ ❯ components/interfaces/SignIn/SignInMfaForm.test.tsx:55:45
+     53|     expect(url.pathname).toBe('/sign-in-recovery-code')
+     54|     expect(url.searchParams.get('returnTo')).toBe('/project/example')
+     55|     expect(url.searchParams.get('context')).toBe(
+       |                                             ^
+     56|       context === 'forgot-password' ? 'forgot-password' : null
+     57|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/account/security' ]
+
+Number of calls: 0
+
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:79:19
+     77|   renderForm()
+     78|   fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }…
+     79|   expect(replace).toHaveBeenCalledWith('/account/security')
+       |                   ^
+     80|   expect(signOut).not.toHaveBeenCalled()
+     81| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+AssertionError: expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_8_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_8_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_8_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:111:18
+    109|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    110|   await waitFor(() =>
+    111|     expect(push).toHaveBeenCalledWith({
+       |                  ^
+    112|       pathname: '/reset-password',
+    113|       query: { returnTo: '/project/example' },
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+AssertionError: expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_a_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_a_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_a_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:111:18
+    109|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    110|   await waitFor(() =>
+    111|     expect(push).toHaveBeenCalledWith({
+       |                  ^
+    112|       pathname: '/reset-password',
+    113|       query: { returnTo: '/project/example' },
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination
+AssertionError: expected "vi.fn()" to be called with arguments: [ { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   {
+-     "pathname": "/reset-password",
+-     "query": {
+-       "returnTo": "/project/example",
+-     },
+-   },
++   "/project/example?context=forgot-password",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <form
+        class="flex flex-col gap-4"
+        id="sign-in-recovery-code-form"
+        method="POST"
+      >
+        <div>
+          <div
+            class="relative text-base md:text-sm flex flex-col gap-2"
+            name="code"
+          >
+            <div
+              class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+              data-formlayout-id="labelContainer"
+            >
+              <label
+                class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+                data-formlayout-id="formLabel"
+                for="_r_c_-form-item"
+              >
+                <span>
+                  Recovery code
+                </span>
+              </label>
+            </div>
+            <div
+              class="transition-all duration-500 ease-in-out order-1 col-span-12"
+              data-formlayout-id="dataContainer"
+            >
+              <div
+                class=""
+                data-formlayout-id="nonBoxInputContainer"
+              >
+                <div
+                  class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                  data-slot="input-group"
+                  role="group"
+                >
+                  <input
+                    aria-describedby="_r_c_-form-item-description"
+                    aria-invalid="false"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                    data-slot="input-group-control"
+                    id="_r_c_-form-item"
+                    name="code"
+                    placeholder="****************"
+                    spellcheck="false"
+                    type="password"
+                    value="sample-code"
+                  />
+                  <div
+                    class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                    data-align="inline-start"
+                    data-slot="input-group-addon"
+                    role="group"
+                  >
+                    <svg
+                      class="lucide lucide-lock"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="11"
+                        rx="2"
+                        ry="2"
+                        width="18"
+                        x="3"
+                        y="11"
+                      />
+                      <path
+                  ...
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:111:18
+    109|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    110|   await waitFor(() =>
+    111|     expect(push).toHaveBeenCalledWith({
+       |                  ^
+    112|       pathname: '/reset-password',
+    113|       query: { returnTo: '/project/example' },
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error
+TestingLibraryElementError: Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_e_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_e_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_e_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_e_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_e_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_e_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:127:18
+    125|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    126|   expect(
+    127|     await screen.findByText(
+       |                  ^
+    128|       'This recovery code is invalid or has already been used. Try ano…
+    129|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error
+TestingLibraryElementError: Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_g_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_g_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_g_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_g_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_g_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_g_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:127:18
+    125|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    126|   expect(
+    127|     await screen.findByText(
+       |                  ^
+    128|       'This recovery code is invalid or has already been used. Try ano…
+    129|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error
+TestingLibraryElementError: Unable to find an element with the text: This recovery code is invalid or has already been used. Try another code.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_i_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_i_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_i_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_i_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_i_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_i_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="invalid"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+                  ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:127:18
+    125|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    126|   expect(
+    127|     await screen.findByText(
+       |                  ^
+    128|       'This recovery code is invalid or has already been used. Try ano…
+    129|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router
+AssertionError: expected '<div class="space-y-2"><div class="sh…' to contain 'Sign out and clear cookies'
+
+Expected: "Sign out and clear cookies"
+Received: "<div class="space-y-2"><div class="shimmering-loader rounded-sm py-3" style="animation-fill-mode:backwards;animation-delay:0ms"></div><div class="shimmering-loader rounded-sm py-3 w-3/4" style="animation-fill-mode:backwards;animation-delay:0ms"></div><div class="shimmering-loader rounded-sm py-3 w-1/2" style="animation-fill-mode:backwards;animation-delay:0ms"></div></div><div class="my-8"><div class="text-sm"><span class="text-foreground-light">Unable to sign in?</span> </div><ul class="list-disc pl-6"><li><a class="text-sm transition text-foreground-light hover:text-foreground" href="/logout">Force sign out and clear cookies</a></li></ul></div>"
+
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:142:16
+    140|     </CustomWrapper>
+    141|   )
+    142|   expect(html).toContain('Sign out and clear cookies')
+       |                ^
+    143|   expect(html).toContain('href="/logout"')
+    144| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid
+TestingLibraryElementError: Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_k_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_k_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_k_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_k_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_k_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_k_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:156:23
+    154|   })
+    155|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    156|   expect(await screen.findByText('Unable to verify recovery code')).to…
+       |                       ^
+    157|   expect(screen.getByLabelText('Recovery code')).toHaveAttribute('aria…
+    158| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid
+TestingLibraryElementError: Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_m_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_m_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_m_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_m_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_m_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_m_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:156:23
+    154|   })
+    155|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    156|   expect(await screen.findByText('Unable to verify recovery code')).to…
+       |                       ^
+    157|   expect(screen.getByLabelText('Recovery code')).toHaveAttribute('aria…
+    158| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid
+TestingLibraryElementError: Unable to find an element with the text: Unable to verify recovery code. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_o_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_o_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_o_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="flex flex-col gap-4"
+      id="sign-in-recovery-code-form"
+      method="POST"
+    >
+      <div>
+        <div
+          class="relative text-base md:text-sm flex flex-col gap-2"
+          name="code"
+        >
+          <div
+            class="transition-all duration-500 ease-in-out flex flex-row gap-2 justify-between"
+            data-formlayout-id="labelContainer"
+          >
+            <label
+              class="text peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm transition-colors text-foreground flex gap-2 items-center wrap-break-word leading-normal"
+              data-formlayout-id="formLabel"
+              for="_r_o_-form-item"
+            >
+              <span>
+                Recovery code
+              </span>
+            </label>
+          </div>
+          <div
+            class="transition-all duration-500 ease-in-out order-1 col-span-12"
+            data-formlayout-id="dataContainer"
+          >
+            <div
+              class=""
+              data-formlayout-id="nonBoxInputContainer"
+            >
+              <div
+                class="group/input-group relative items-center outline-hidden flex rounded-md border border-control hover:border-control-hover bg-field text-sm transition-colors duration-200 has-[>textarea]:h-auto has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=block-end]]:pb-0 has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[[data-slot=input-group-control]:focus-visible]:outline-hidden has-[[data-slot=input-group-control]:focus-visible]:border-control-hover has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[[data-slot=input-group-control]:focus]:border-control-hover has-[[data-slot][aria-invalid=true]]:bg-destructive-200 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive-400 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[[data-slot][aria-invalid=true]]:hover:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive has-[[data-slot][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:border-destructive has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:text-foreground-muted has-[[data-slot=input-group-control]:read-only]:border-button"
+                data-slot="input-group"
+                role="group"
+              >
+                <input
+                  aria-describedby="_r_o_-form-item-description"
+                  aria-invalid="false"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-foreground-muted read-only:text-foreground-light focus-ring disabled:cursor-not-allowed disabled:text-foreground-muted transition-colors duration-200 text-base md:text-sm leading-4 px-3 py-2 h-[34px] flex-1 block rounded-none border border-transparent -m-px bg-transparent shadow-none hover:border-transparent focus:border-transparent focus-visible:border-transparent focus-visible:ring-0 focus-visible:ring-offset-0 read-only:border-transparent aria-[invalid=true]:border-transparent aria-[invalid=true]:bg-transparent aria-[invalid=true]:hover:border-transparent aria-[invalid=true]:focus:border-transparent aria-[invalid=true]:focus-visible:border-transparent pl-10 font-mono"
+                  data-slot="input-group-control"
+                  id="_r_o_-form-item"
+                  name="code"
+                  placeholder="****************"
+                  spellcheck="false"
+                  type="password"
+                  value="sample-code"
+                />
+                <div
+                  class="text-foreground-light flex h-auto cursor-text select-none items-center justify-center gap-2 text-sm group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 order-first pl-2 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]"
+                  data-align="inline-start"
+                  data-slot="input-group-addon"
+                  role="group"
+                >
+                  <svg
+                    class="lucide lucide-lock"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="11"
+                      rx="2"
+                      ry="2"
+                      width="18"
+                      x="3"
+                      y="11"
+                    />
+                    <path
+                      d="M7 11V7a5 5 0 0 1 10 0v4"
+                    />
+                  </svg>
+                </div>
+                <div
+               ...
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx:156:23
+    154|   })
+    155|   fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    156|   expect(await screen.findByText('Unable to verify recovery code')).to…
+       |                       ^
+    157|   expect(screen.getByLabelText('Recovery code')).toHaveAttribute('aria…
+    158| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 2 passed (8)
+   Start at  16:44:23
+   Duration  11.43s (tests 72%, import 14%, transform 10%, environment 3%, setup 2%)
+
+JSON report written to /work/reports/head-fix-tests.json
+exit 1

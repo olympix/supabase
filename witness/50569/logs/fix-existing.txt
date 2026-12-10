@@ -1,0 +1,101 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:18:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.0 /work/supabase/apps/studio
+
+ ✓ |node| components/interfaces/Account/TOTPFactors/RecoveryCodesModal.utils.test.ts > formatRecoveryCode > transforms a backend code to a human readable format 1ms
+ ✓ |node| components/interfaces/Account/TOTPFactors/RecoveryCodesModal.utils.test.ts > formatRecoveryCode > returns the code unchanged if it does not match the expected format 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns the trimmed friendly name 1ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns undefined for null factor 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns undefined for undefined factor 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns undefined for missing name 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns undefined for empty name 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorFriendlyName > returns undefined for whitespace-only name 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorDisplayName > returns the friendly name when present 0ms
+ ✓ |node| components/interfaces/SignIn/SignInMfa.utils.test.ts > getFactorDisplayName > falls back to a generic label when the name is blank 0ms
+stderr | components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx
+This browser does not support the Navigator Locks API. Please update it.
+
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > canceling confirmation does not replace recovery codes
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ |jsdom| components/interfaces/SignIn/SignInMfaForm.test.tsx > forgot-password preserves the destination when offering recovery codes 118ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInMfaForm.test.tsx > sign-in preserves the destination when offering recovery codes 81ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx > GenerateRecoveryCodesModal > shows shimmer content while codes are being generated 102ms
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > canceling confirmation does not replace recovery codes
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > verification returns to the selected authenticator without removing it 147ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > cancelling action verification returns to Security without signing out 64ms
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > regenerate the recovery codes after confirmation and allow users to copy them
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal > Requests users confirmation before deleting an MFA when it's not the last 176ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal > Requests users confirmation before deleting an MFA when it's the last one but no recovery codes are available 64ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > canceling confirmation does not replace recovery codes 227ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows MFA off when only unverified authenticators exist 225ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows missing codes with a generation action rather than backup-authenticator advice 64ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > password recovery continues to password reset and preserves the original destination 42ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > an invalid recovery code stays on the form with an inline error 48ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > prerenders sign-out navigation without a TanStack router 5ms
+ ✓ |jsdom| components/interfaces/SignIn/SignInRecoveryCodeForm.test.tsx > service failures remain in an admonition rather than marking the code invalid 43ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > keeps removal unavailable after a failed status read and enables it after Retry succeeds 267ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal > Allows users to cancel the deletion 45ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > recovery-code fallback is a usable link without a router provider 61ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > AddNewFactorModal completion > canceling an unverified factor does not complete the task 290ms
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > keeps the session check on the removal button without showing an interstitial 97ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > a recovery-code return opens confirmation for the selected verified authenticator 60ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx > GenerateRecoveryCodesModal > lets users copy and download generated recovery codes and tracks both actions 332ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/GenerateRecoveryCodesModal.test.tsx > GenerateRecoveryCodesModal > allow users to retry in case of error 106ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > AAL1 prompts for a code from the single authenticator before removal 69ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > two authenticators use a dropdown without repeating the app in the code description 79ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > regenerate the recovery codes after confirmation and allow users to copy them 218ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > AddNewFactorModal completion > completes only after successful authenticator verification 164ms
+stderr | components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > resumes a removal target supplied after first render and keeps Cancel closed 121ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/RegenerateRecoveryCodesModal.test.tsx > RegenerateRecoveryCodesModal > allow users to retry in case of error 198ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > keeps generated recovery codes visible until they are saved, even after status refreshes 273ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows a low code count of 1 with a regeneration action 51ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows a low code count of 3 with a regeneration action 48ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > keeps removal unavailable while recovery-code status is loading 37ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/TOTPFactors.status.test.tsx > authenticator removal recovery-status guard > disables an open confirmation during a background status refresh and after failure 138ms
+stderr | components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows exhausted codes with regeneration and no standalone removal
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+Not implemented: Window's scrollTo() method
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > verification comes before explicit confirmation and removal deletes codes first 165ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows exhausted codes with regeneration and no standalone removal 75ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows healthy recovery codes without backup advice when two authenticators are verified 17ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > shows a backup warning with one authenticator action 39ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > keeps recovery codes available when a verified phone factor is the only MFA method 26ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > does not treat an authenticator as the last MFA method when a verified phone factor remains 60ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > AddNewFactorModal completion > factor-first flow completes codes only after their save acknowledgement 348ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > disables removal while cached recovery-code status is being refreshed 55ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > does not infer missing codes or allow removal when the status check fails 39ms
+ ✓ |jsdom-platform| components/interfaces/Account/TOTPFactors/TOTPFactors.platform.test.tsx > account security MFA and recovery sections > hides recovery-code settings when MFA methods fail to load 18ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > failed verification shows an error and does not delete anything 273ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > an assurance lookup failure does not delete anything 24ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > a verification response that leaves AAL1 never enables removal 66ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > AddNewFactorModal completion > cannot cancel a verified factor while cached code status refreshes 163ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > cancelling verification never opens removal confirmation or deletes anything 48ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > DeleteFactorModal identity verification > a failed authenticator lookup can be retried before verification 59ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > authenticator removal failures > keeps the dialog open if recovery code removal fails 33ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/DeleteFactorModal.test.tsx > authenticator removal failures > retries factor removal without removing recovery codes a second time 72ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > Security backup authenticator offer > completes backup setup without generating a second set of recovery codes 377ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > Security backup authenticator offer > Not now finishes without starting another enrollment 267ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > Security backup authenticator offer > does not offer another backup with two verified authenticators 226ms
+ ✓ |jsdom| components/interfaces/Account/TOTPFactors/AddNewFactorModal.test.tsx > Security backup authenticator offer > cancellation does not generate codes or complete enrollment 154ms
+
+ Test Files  10 passed (10)
+      Tests  65 passed (65)
+   Start at  16:45:16
+   Duration  4.93s (import 43%, tests 22%, transform 21%, environment 8%, setup 6%)
+
+JSON report written to /work/reports/fix-existing.json
+exit 0
