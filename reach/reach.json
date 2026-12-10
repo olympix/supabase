@@ -1,0 +1,64 @@
+{
+ "base": "ced974e0730d91a189264c9a413997f534a0702c",
+ "head": "d276f75c89a073240cb74d27775a262b4a5b9c61",
+ "rule": "Which mined invariants does a change reach?\nA module is affected when the change edits it or when it imports an affected module, directly or\nthrough other modules (the reverse import closure at head, within the app). An invariant is reached\nwhen its subject is affected: for a test, the test file itself (it imports what it tests); for a rule\nwritten in code (form rules, permission checks), the file that declares it.",
+ "changed": [
+  "apps/studio/TANSTACK_MIGRATION.md",
+  "apps/studio/components/interfaces/Account/TOTPFactors/index.tsx",
+  "apps/studio/components/interfaces/SignIn/SignInMfaForm.tsx",
+  "apps/studio/components/interfaces/SignIn/SignInRecoveryCodeForm.tsx",
+  "apps/studio/components/layouts/SignInLayout/SignInLayout.tsx",
+  "apps/studio/data/recovery-codes/recovery-codes-verify-mutation.ts",
+  "apps/studio/pages/sign-in-recovery-code.tsx",
+  "apps/studio/routeTree.gen.ts",
+  "apps/studio/routes/_auth/sign-in-recovery-code.tsx"
+ ],
+ "affected_modules": 22,
+ "app_modules": 4735,
+ "catalog_total": 9408,
+ "reached": [
+  {
+   "id": "M-03465",
+   "source": "code",
+   "category": "auth",
+   "file": "apps/studio/components/interfaces/SignIn/SignInMfaForm.tsx",
+   "line": 24,
+   "statement": "SignInMfaForm form, `code`: MFA Code is required",
+   "owner": "Dashboard",
+   "criticality": "High",
+   "via": [
+    "apps/studio/components/interfaces/SignIn/SignInMfaForm.tsx"
+   ]
+  },
+  {
+   "id": "M-07557",
+   "source": "tests",
+   "category": "auth",
+   "file": "apps/studio/tests/pages/sign-up.test.tsx",
+   "line": 67,
+   "statement": "SignUpPage: hides social sign-up options after email sign-up succeeds",
+   "owner": "Dashboard",
+   "criticality": "High",
+   "via": [
+    "apps/studio/tests/pages/sign-up.test.tsx",
+    "apps/studio/pages/sign-up.tsx",
+    "apps/studio/components/layouts/SignInLayout/SignInLayout.tsx"
+   ]
+  },
+  {
+   "id": "M-07558",
+   "source": "tests",
+   "category": "auth",
+   "file": "apps/studio/tests/pages/sign-up.test.tsx",
+   "line": 85,
+   "statement": "SignUpPage: hides the focused provider after email sign-up succeeds",
+   "owner": "Dashboard",
+   "criticality": "High",
+   "via": [
+    "apps/studio/tests/pages/sign-up.test.tsx",
+    "apps/studio/pages/sign-up.tsx",
+    "apps/studio/components/layouts/SignInLayout/SignInLayout.tsx"
+   ]
+  }
+ ]
+}
