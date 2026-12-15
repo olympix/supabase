@@ -9,25 +9,27 @@
 | `@next/mdx` | 15.3.1 | 16.3.6 | major |
 | `@next/bundle-analyzer` | 15.3.1 | 16.3.6 | major |
 
+**807 of 10,468 invariants impacted by this change:** 1 violated, 806 still hold. Nothing under the other 9,661 changed.
+
 ### 1 invariant violated
 
-#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-01"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-01 · Links keep working on pages opened before a deploy
+#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> C5TG · Links always keep working on pages opened before a deploy
 
 `next` 16 rejects every header a Next 15 page sends when its top node carries the root layout flag.
 
 ```text
-$ dafny verify --extract-counterexample inv01_attempt.dfy
-inv01_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
+$ dafny verify --extract-counterexample open_pages_attempt.dfy
+open_pages_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
  Related counterexample:
  WARNING: the following counterexample may be inconsistent or invalid. See dafny.org/dafny/DafnyRef/DafnyRef#sec-counterexamples
- inv01_attempt.dfy(10,0): initial state:
+ open_pages_attempt.dfy(10,0): initial state:
  assume n.Node15? && n.seg.S15Str? && Option<seq<char>>.None == n.marker && Option<bool>.Some(false) == n.rootLayout && n == Node15.Node15(n.kids, Option<seq<char>>.None, Option<bool>.Some(false), n.seg, n.url) && 436 == |n.kids| && n.seg == Seg15C.S15Str(n.seg.s);
  
    |
 10 | {
    | ^
 
-inv01_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
+open_pages_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
   |
 9 |   ensures Accept16(Strip15(n))
   |                   ^
@@ -40,35 +42,37 @@ router_state.dfy(115,24): Related location: this proposition could not be proved
 
 **Found by** Dafny
 
-<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-01"><img alt="Open INV-01 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-01.png"></a>
+<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG"><img alt="Open C5TG in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-in-olympix.png"></a>
 
 
-<details><summary><b>16 invariants · 1 violated, 15 held</b></summary>
+<details><summary><b>16 of the 807 impacted invariants · 1 violated, 15 held</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
-| INV-01 | [Links keep working on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-01) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| INV-02 | [Proxy runs on the same paths](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-02) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-03 | [Markdown when Accept prefers text/markdown](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-03) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-04 | [406 when no servable type is accepted](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-04) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-05 | [/&lt;page&gt;.md serves allowlisted markdown](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-05) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-06 | [First referrer cookie on external visits](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-06) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-07 | [Legacy redirects unchanged](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-07) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-08 | [Configured response headers unchanged](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-08) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-09 | [Zone rewrites unchanged](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-09) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-10 | [Key pages render the same content](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-10) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-11 | [Images on new pages load](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-11) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-12 | [.md without markdown gets the markdown 404](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-12) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-13 | [llms.txt lists the docs guides](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-13) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-14 | [Images keep loading on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-14) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-15 | [Image qualities 75, 80, 100 accepted](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-15) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-16 | [Remote images load](https://demo-invariants.olympix.security/#/pr/supabase-router-state/INV-16) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| C5TG | [Links always keep working on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| BKF6 | [The proxy runs on every page request and never on API routes or static files](https://demo-invariants.olympix.security/#/pr/supabase-router-state/BKF6) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 4MSG | [A page with a markdown version always answers in markdown when the request prefers it](https://demo-invariants.olympix.security/#/pr/supabase-router-state/4MSG) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| ZDBT | [A request that accepts neither HTML nor markdown always gets a 406 that is never cached](https://demo-invariants.olympix.security/#/pr/supabase-router-state/ZDBT) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| V53V | [Adding .md to the URL of a page with a markdown version always returns that markdown](https://demo-invariants.olympix.security/#/pr/supabase-router-state/V53V) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 1PXR | [A visitor arriving from another site always gets the first referrer cookie](https://demo-invariants.olympix.security/#/pr/supabase-router-state/1PXR) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 5H65 | [Every old URL always redirects to the page that replaced it](https://demo-invariants.olympix.security/#/pr/supabase-router-state/5H65) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| ZFXJ | [Search engines can always index the docs and the blog, and never the dashboard](https://demo-invariants.olympix.security/#/pr/supabase-router-state/ZFXJ) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| Q7S1 | [/dashboard, /docs, /kb, /library and /design-system are always served by their own apps](https://demo-invariants.olympix.security/#/pr/supabase-router-state/Q7S1) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 7DEM | [The main pages always show the same content, whichever Next.js version builds them](https://demo-invariants.olympix.security/#/pr/supabase-router-state/7DEM) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| AP4E | [Every image on a newly opened page always loads](https://demo-invariants.olympix.security/#/pr/supabase-router-state/AP4E) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 6TFA | [A .md URL without a markdown version always answers with the markdown 404](https://demo-invariants.olympix.security/#/pr/supabase-router-state/6TFA) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| RA0X | [The docs guides are always listed in /llms.txt and /llms-full.txt](https://demo-invariants.olympix.security/#/pr/supabase-router-state/RA0X) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 3Y6K | [Images always load on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/3Y6K) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 18AX | [Images are always available at every quality the site asks for](https://demo-invariants.olympix.security/#/pr/supabase-router-state/18AX) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| THDM | [Images hosted on other sites always load](https://demo-invariants.olympix.security/#/pr/supabase-router-state/THDM) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+
+The other 791 impacted invariants [are in the report](https://demo-invariants.olympix.security/#/pr/supabase-router-state), and they all still hold. 264 more tests this change reaches could not be decided and are not counted: they need a running stack.
 
 </details>
 
 <details><summary>Verifier output</summary>
 
-**INV-01 · Links keep working on pages opened before a deploy**
+**C5TG · Links always keep working on pages opened before a deploy**
 
 ```text
 $ dafny verify router_state.dfy
@@ -76,18 +80,18 @@ $ dafny verify router_state.dfy
 Dafny program verifier finished with 21 verified, 0 errors
 ```
 ```text
-$ dafny verify --extract-counterexample inv01_attempt.dfy
-inv01_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
+$ dafny verify --extract-counterexample open_pages_attempt.dfy
+open_pages_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
  Related counterexample:
  WARNING: the following counterexample may be inconsistent or invalid. See dafny.org/dafny/DafnyRef/DafnyRef#sec-counterexamples
- inv01_attempt.dfy(10,0): initial state:
+ open_pages_attempt.dfy(10,0): initial state:
  assume n.Node15? && n.seg.S15Dyn? && Option<seq<char>>.None == n.marker && Option<seq<char>>.None == n.rootLayout && n == Node15.Node15(n.kids, Option<seq<char>>.None, Option<seq<char>>.None, n.seg, n.url) && 7362 == |n.kids| && ['c', 'i'] == n.seg.t && n.seg == Seg15C.S15Dyn(n.seg.key, n.seg.name, ['c', 'i']);
  
    |
 10 | {
    | ^
 
-inv01_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
+open_pages_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
   |
 9 |   ensures Accept16(Strip15(n))
   |                   ^
@@ -107,17 +111,17 @@ router_state.dfy(88,84): Related location: this proposition could not be proved
 88 |                        && At(a, 2).Def? && At(a, 2).j.JStr? && DynType16(At(a, 2).j.s)
    |                                                                                     ^
 
-inv01_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
+open_pages_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
  Related counterexample:
  WARNING: the following counterexample may be inconsistent or invalid. See dafny.org/dafny/DafnyRef/DafnyRef#sec-counterexamples
- inv01_attempt.dfy(10,0): initial state:
+ open_pages_attempt.dfy(10,0): initial state:
  assume n.Node15? && n.seg.S15Dyn? && Option<seq<char>>.None == n.marker && Option<seq<char>>.None == n.rootLayout && n == Node15.Node15(n.kids, Option<seq<char>>.None, Option<seq<char>>.None, n.seg, n.url) && 7362 == |n.kids| && ['c'] == n.seg.t && n.seg == Seg15C.S15Dyn(n.seg.key, n.seg.name, ['c']);
  
    |
 10 | {
    | ^
 
-inv01_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
+open_pages_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
   |
 9 |   ensures Accept16(Strip15(n))
   |                   ^
@@ -132,17 +136,17 @@ router_state.dfy(89,35): Related location: this proposition could not be proved
 89 |                        && At(a, 3).Def? && (At(a, 3).j.JNull? || (At(a, 3).j.JArr? && AllStr(At(a, 3).j.a)))
    |                                    ^^^^
 
-inv01_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
+open_pages_attempt.dfy(10,0): Error: a postcondition could not be proved on this return path
  Related counterexample:
  WARNING: the following counterexample may be inconsistent or invalid. See dafny.org/dafny/DafnyRef/DafnyRef#sec-counterexamples
- inv01_attempt.dfy(10,0): initial state:
+ open_pages_attempt.dfy(10,0): initial state:
  assume n.Node15? && n.seg.S15Str? && Option<seq<char>>.None == n.marker && Option<bool>.Some(false) == n.rootLayout && n == Node15.Node15(n.kids, Option<seq<char>>.None, Option<bool>.Some(false), n.seg, n.url) && 436 == |n.kids| && n.seg == Seg15C.S15Str(n.seg.s);
  
    |
 10 | {
    | ^
 
-inv01_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
+open_pages_attempt.dfy(9,18): Related location: this is the postcondition that could not be proved
   |
 9 |   ensures Accept16(Strip15(n))
   |                   ^
@@ -158,4 +162,4 @@ Dafny program verifier finished with 0 verified, 3 errors
 
 </details>
 
-<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-router-state) · checked `978b03d` against `6957daa` · 16 invariants sourced from `6957daa`</sub>
+<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-router-state) · checked `978b03d` against `6957daa` · 10,468 invariants sourced from `6957daa`</sub>

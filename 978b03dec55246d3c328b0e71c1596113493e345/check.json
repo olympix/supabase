@@ -1,12 +1,12 @@
 {
   "conclusion": "failure",
   "title": "Blocked: 1 invariant violated",
-  "summary": "`next` 15.5.25 → 16.3.6. Checked against 16 invariants: 1 violated, 15 held.",
+  "summary": "`next` 15.5.25 → 16.3.6. This change can affect 807 of 10,468 invariants: 1 violated.",
   "report": "https://demo-invariants.olympix.security/#/pr/supabase-router-state",
   "violations": [
     {
-      "id": "INV-01",
-      "name": "Invariant INV-01 violated: Links keep working on pages opened before a deploy",
+      "id": "C5TG",
+      "name": "Links always keep working on pages opened before a deploy",
       "result": "`next` 16 rejects every header a Next 15 page sends when its top node carries the root layout flag"
     }
   ]

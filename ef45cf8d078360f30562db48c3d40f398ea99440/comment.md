@@ -9,9 +9,11 @@
 | `@next/env, @next/swc-*` (transitive) | 16.3.6 | 16.4.3 | minor |
 | `sharp` (transitive) | 0.35.4 | 0.35.5 | patch |
 
+**3,727 of 9,601 invariants impacted by this change:** 2 violated, 3,725 still hold. Nothing under the other 5,874 changed.
+
 ### 2 invariants violated
 
-#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-01"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-01 · Every /features page is in the sitemap
+#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/A3RQ"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> A3RQ · Every /features page is always listed in the sitemap
 
 At head, an adapter build, as on Vercel, lists none of the /features pages in sitemap_www.xml.
 
@@ -35,9 +37,9 @@ inv_attempts.dfy(9,51): Related location: this is the postcondition that could n
 
 **Found by** Dafny
 
-<a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-01"><img alt="Open INV-01 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-01.png"></a>
+<a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/A3RQ"><img alt="Open A3RQ in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-in-olympix.png"></a>
 
-#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-04"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> INV-04 · The sitemap is the same wherever the site is built
+#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/GV9C"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> GV9C · The sitemap always lists the same pages, wherever the site is built
 
 At head, the local and the Vercel sitemap differ as soon as there is one feature page.
 
@@ -63,27 +65,29 @@ inv_attempts.dfy(16,55): Related location: this is the postcondition that could 
 
 **Found by** Dafny
 
-<a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-04"><img alt="Open INV-04 in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-INV-04.png"></a>
+<a href="https://demo-invariants.olympix.security/#/pr/supabase-sitemap/GV9C"><img alt="Open GV9C in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-in-olympix.png"></a>
 
 
-<details><summary><b>8 invariants · 2 violated, 6 held</b></summary>
+<details><summary><b>8 of the 3,727 impacted invariants · 2 violated, 6 held</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
-| INV-01 | [Every /features page is in the sitemap](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-01) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| INV-02 | [Other sitemap entries unchanged](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-02) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-03 | [Every /features page is prerendered](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-03) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-04 | [The sitemap is the same wherever the site is built](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-04) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| INV-05 | [Posts, stories, events and alternatives listed](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-05) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-06 | [Static App Router pages listed](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-06) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-08 | [Redirects, rewrites and headers compile the same](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-08) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| INV-09 | [Image settings unchanged](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/INV-09) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| A3RQ | [Every /features page is always listed in the sitemap](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/A3RQ) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| 473M | [Every page outside /features always keeps its place in the sitemap](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/473M) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| Z2MJ | [Every /features page is always ready as HTML before anyone visits it](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/Z2MJ) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| GV9C | [The sitemap always lists the same pages, wherever the site is built](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/GV9C) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| 40FT | [Every published blog post, customer story, event and alternatives page is always listed in the sitemap](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/40FT) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| C30C | [Every page with a fixed URL is always listed in the sitemap](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/C30C) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| SFFP | [Redirects, rewrites and response headers always follow the rules in your code](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/SFFP) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 952J | [Images are always served at the sizes and qualities the site asks for](https://demo-invariants.olympix.security/#/pr/supabase-sitemap/952J) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+
+The other 3,719 impacted invariants [are in the report](https://demo-invariants.olympix.security/#/pr/supabase-sitemap), and they all still hold. 288 more tests this change reaches could not be decided and are not counted: 276 need a running stack and 12 fail before the change too.
 
 </details>
 
 <details><summary>Verifier output</summary>
 
-**INV-01 · Every /features page is in the sitemap**
+**A3RQ · Every /features page is always listed in the sitemap**
 
 ```text
 $ dafny verify sitemap_layout.dfy
@@ -128,7 +132,7 @@ inv_attempts.dfy(16,55): Related location: this is the postcondition that could 
 Dafny program verifier finished with 0 verified, 2 errors
 ```
 
-**INV-04 · The sitemap is the same wherever the site is built**
+**GV9C · The sitemap always lists the same pages, wherever the site is built**
 
 ```text
 $ dafny verify sitemap_layout.dfy
@@ -175,4 +179,4 @@ Dafny program verifier finished with 0 verified, 2 errors
 
 </details>
 
-<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-sitemap) · checked `ef45cf8` against `d4b9d12` · 8 invariants sourced from `d4b9d12`</sub>
+<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-sitemap) · checked `ef45cf8` against `d4b9d12` · 9,601 invariants sourced from `d4b9d12`</sub>
