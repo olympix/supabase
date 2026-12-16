@@ -1,7 +1,7 @@
 {
   "conclusion": "failure",
   "title": "Blocked: 2 invariants violated",
-  "summary": "This change can affect 10 of 9,415 invariants: 2 violated.",
+  "summary": "This change can affect 10 of 9,135 invariants: 2 violated, 8 held.",
   "report": "https://demo-invariants.olympix.security/#/pr/supabase-recovery-codes",
   "violations": [
     {

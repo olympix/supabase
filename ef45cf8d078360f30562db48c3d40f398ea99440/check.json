@@ -1,7 +1,7 @@
 {
   "conclusion": "failure",
   "title": "Blocked: 2 invariants violated",
-  "summary": "`next` 16.3.6 → 16.4.3. This change can affect 3,727 of 9,601 invariants: 2 violated.",
+  "summary": "`next` 16.3.6 → 16.4.3. This change can affect 3,723 of 9,597 invariants: 2 violated, 924 held, 2,797 passed.",
   "report": "https://demo-invariants.olympix.security/#/pr/supabase-sitemap",
   "violations": [
     {

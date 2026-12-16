@@ -1,5 +1,5 @@
 <!-- olympix-check -->
-<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state"><img alt="Olympix: Blocked · 1 violation" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/status-blocked-1.png"></a>&nbsp;<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state"><img alt="Open the report in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-report.png"></a>
+<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state"><img alt="Olympix: Blocked · 2 violations" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/status-blocked-2.png"></a>&nbsp;<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state"><img alt="Open the report in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-report.png"></a>
 
 **Dependencies upgraded**
 
@@ -9,11 +9,11 @@
 | `@next/mdx` | 15.3.1 | 16.3.6 | major |
 | `@next/bundle-analyzer` | 15.3.1 | 16.3.6 | major |
 
-**807 of 10,468 invariants impacted by this change:** 1 violated, 806 still hold. Nothing under the other 9,661 changed.
+**806 of 10,451 invariants impacted by this change:** 2 violated, 803 held, 1 passed. Nothing under the other 9,645 changed.
 
-### 1 invariant violated
+### 2 invariants violated
 
-#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> C5TG · Links always keep working on pages opened before a deploy
+#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> C5TG · Links on pages opened before a deploy are never refused by the new version
 
 `next` 16 rejects every header a Next 15 page sends when its top node carries the root layout flag.
 
@@ -44,35 +44,80 @@ router_state.dfy(115,24): Related location: this proposition could not be proved
 
 <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG"><img alt="Open C5TG in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-in-olympix.png"></a>
 
+#### <a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/3Y6K"><img alt="Violation" height="20" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/violation.png"></a> 3Y6K · Images always load on pages opened before a deploy
 
-<details><summary><b>16 of the 807 impacted invariants · 1 violated, 15 held</b></summary>
+Partner logos no longer load in a page opened before the deploy and zoomed out to 33% on a 1x screen. It asks for 16 px images, and `next` 16 refuses that width.
+
+**Before, `next` 15.5.25**
+
+```console
+$ curl -s -D - -o /dev/null -H 'Accept: image/avif,image/webp,image/*,*/*;q=0.8' 'http://localhost:3311/_next/image?url=%2Fimages%2Findex%2Fproducts%2Fdatabase-dark.png&w=16&q=100'
+HTTP/1.1 200 OK
+Strict-Transport-Security:
+Vary: Accept
+Cache-Control: public, max-age=60, must-revalidate
+ETag: FSWtDZ4CPMg-cNyRlZg2OwtkMOQVLCW2kQjtjeYbugY
+Content-Type: image/webp
+Content-Disposition: attachment; filename="database-dark.webp"
+Content-Security-Policy: script-src 'none'; frame-src 'none'; sandbox;
+X-Nextjs-Cache: STALE
+Content-Length: 506
+Date: Thu, 19 Nov 2026 03:34:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+```
+
+**After, `next` 16.3.6**
+
+```console
+$ curl -si -H 'Accept: image/avif,image/webp,image/*,*/*;q=0.8' 'http://localhost:3312/_next/image?url=%2Fimages%2Findex%2Fproducts%2Fdatabase-dark.png&w=16&q=100'
+HTTP/1.1 400 Bad Request
+Strict-Transport-Security:
+Date: Thu, 19 Nov 2026 03:34:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+"w" parameter (width) of 16 is not allowed
+```
+
+The two halves were run apart. The test build has no partner data, so the widths were read from the logos of the live page.
+
+**Found by** Differential run
+
+<a href="https://demo-invariants.olympix.security/#/pr/supabase-router-state/3Y6K"><img alt="Open 3Y6K in Olympix" height="28" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/open-in-olympix.png"></a>
+
+
+<details><summary><b>16 of the 806 impacted invariants · 2 violated, 13 held, 1 passed</b></summary>
 
 | ID | Invariant | Check |
 |---|---|:-:|
-| C5TG | [Links always keep working on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
-| BKF6 | [The proxy runs on every page request and never on API routes or static files](https://demo-invariants.olympix.security/#/pr/supabase-router-state/BKF6) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| C5TG | [Links on pages opened before a deploy are never refused by the new version](https://demo-invariants.olympix.security/#/pr/supabase-router-state/C5TG) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| 3Y6K | [Images always load on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/3Y6K) | <img alt="Violated" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-violated.png"> |
+| BKF6 | [The proxy runs on every page request and never on API routes or build files](https://demo-invariants.olympix.security/#/pr/supabase-router-state/BKF6) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | 4MSG | [A page with a markdown version always answers in markdown when the request prefers it](https://demo-invariants.olympix.security/#/pr/supabase-router-state/4MSG) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | ZDBT | [A request that accepts neither HTML nor markdown always gets a 406 that is never cached](https://demo-invariants.olympix.security/#/pr/supabase-router-state/ZDBT) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | V53V | [Adding .md to the URL of a page with a markdown version always returns that markdown](https://demo-invariants.olympix.security/#/pr/supabase-router-state/V53V) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| 1PXR | [A visitor arriving from another site always gets the first referrer cookie](https://demo-invariants.olympix.security/#/pr/supabase-router-state/1PXR) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| 5H65 | [Every old URL always redirects to the page that replaced it](https://demo-invariants.olympix.security/#/pr/supabase-router-state/5H65) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 1PXR | [A first visit from another site always sets the first referrer cookie](https://demo-invariants.olympix.security/#/pr/supabase-router-state/1PXR) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 5H65 | [Every old URL always redirects where the first rule that names it says](https://demo-invariants.olympix.security/#/pr/supabase-router-state/5H65) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | ZFXJ | [Search engines can always index the docs and the blog, and never the dashboard](https://demo-invariants.olympix.security/#/pr/supabase-router-state/ZFXJ) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | Q7S1 | [/dashboard, /docs, /kb, /library and /design-system are always served by their own apps](https://demo-invariants.olympix.security/#/pr/supabase-router-state/Q7S1) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| 7DEM | [The main pages always show the same content, whichever Next.js version builds them](https://demo-invariants.olympix.security/#/pr/supabase-router-state/7DEM) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| AP4E | [Every image on a newly opened page always loads](https://demo-invariants.olympix.security/#/pr/supabase-router-state/AP4E) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| 7DEM | [The main pages always show the same content, whichever Next.js version builds them](https://demo-invariants.olympix.security/#/pr/supabase-router-state/7DEM) | <img alt="Passed" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-passed.png"> |
+| AP4E | [The image optimizer never refuses an image of a newly opened page](https://demo-invariants.olympix.security/#/pr/supabase-router-state/AP4E) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | 6TFA | [A .md URL without a markdown version always answers with the markdown 404](https://demo-invariants.olympix.security/#/pr/supabase-router-state/6TFA) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | RA0X | [The docs guides are always listed in /llms.txt and /llms-full.txt](https://demo-invariants.olympix.security/#/pr/supabase-router-state/RA0X) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| 3Y6K | [Images always load on pages opened before a deploy](https://demo-invariants.olympix.security/#/pr/supabase-router-state/3Y6K) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 | 18AX | [Images are always available at every quality the site asks for](https://demo-invariants.olympix.security/#/pr/supabase-router-state/18AX) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
-| THDM | [Images hosted on other sites always load](https://demo-invariants.olympix.security/#/pr/supabase-router-state/THDM) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
+| THDM | [The image optimizer always lets authors' pictures from other sites through](https://demo-invariants.olympix.security/#/pr/supabase-router-state/THDM) | <img alt="Held" height="16" src="https://github.com/olympix/supabase/raw/olympix-results/assets/v2/check-held.png"> |
 
-The other 791 impacted invariants [are in the report](https://demo-invariants.olympix.security/#/pr/supabase-router-state), and they all still hold. 264 more tests this change reaches could not be decided and are not counted: they need a running stack.
+The other 790 [are in the report](https://demo-invariants.olympix.security/#/pr/supabase-router-state), all held.
+
+**Held** means a formal proof, verified by Dafny, states it. **Passed** means it was checked before and after the change and no counterexample was found.
 
 </details>
 
 <details><summary>Verifier output</summary>
 
-**C5TG · Links always keep working on pages opened before a deploy**
+**C5TG · Links on pages opened before a deploy are never refused by the new version**
 
 ```text
 $ dafny verify router_state.dfy
@@ -160,6 +205,14 @@ router_state.dfy(115,24): Related location: this proposition could not be proved
 Dafny program verifier finished with 0 verified, 3 errors
 ```
 
+**3Y6K · Images always load on pages opened before a deploy**
+
+```text
+$ dafny verify image_widths.dfy
+
+Dafny program verifier finished with 17 verified, 0 errors
+```
+
 </details>
 
-<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-router-state) · checked `978b03d` against `6957daa` · 10,468 invariants sourced from `6957daa`</sub>
+<sub>[Full report](https://demo-invariants.olympix.security/#/pr/supabase-router-state) · checked `978b03d` against `6957daa` · 10,451 invariants sourced from `6957daa`</sub>
